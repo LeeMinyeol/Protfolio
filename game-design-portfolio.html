@@ -1,0 +1,3359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홍요석 게임 기획 포트폴리오</title>
+<meta name="description" content="원신 원소 시스템 역기획 · 명조 전투 시스템 역기획 · 붕괴 스타레일 신규 콘텐츠 [격전 회랑] 기획. 분해하고, 계량하고, 다시 설계합니다.">
+<meta name="author" content="홍요석">
+<meta property="og:title" content="홍요석 · 게임 기획 포트폴리오">
+<meta property="og:description" content="86명 중 8명. 나머지 78명을 되돌리는 기획.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   0. RESET & TOKENS
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04060d; --bg2:#070b16; --bg3:#0a0f1e;
+  --panel:rgba(255,255,255,.035);
+  --panel2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.10);
+  --line2:rgba(255,255,255,.18);
+  --txt:#e9edf6; --txt2:#98a4bb; --txt3:#5d6880;
+  --c1:#5ce8c6;   /* teal  – primary */
+  --c2:#f3c65e;   /* gold  – honor / reward */
+  --c3:#8b7cff;   /* violet– system / abyss */
+  --c4:#ff8a5c;   /* coral – action / wuwa */
+  --red:#ff5470;
+  --sky:#7dd3fc;
+  --hsr:#6ee7b7;  /* case 01 */
+  --gi:#7dd3fc;   /* case 02 */
+  --ww:#fb923c;   /* case 03 */
+  --acc:var(--c1);
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --r:14px; --r2:20px;
+  --ease:cubic-bezier(.22,.68,.31,1);
+  --maxw:1180px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--txt); font-family:var(--sans);
+  line-height:1.72; letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-size:16px;
+}
+body.locked{overflow:hidden}
+img,svg{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+::selection{background:rgba(92,232,198,.28)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#04060d}
+::-webkit-scrollbar-thumb{background:#1c2537;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:#2a3650}
+
+/* ============================================================
+   1. ATMOSPHERE
+   ============================================================ */
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-fx::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, rgba(92,232,198,.11), transparent 62%),
+    radial-gradient(900px 640px at 92% 12%, rgba(139,124,255,.13), transparent 60%),
+    radial-gradient(1200px 800px at 50% 108%, rgba(243,198,94,.07), transparent 62%);
+}
+.bg-fx::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 65% at 50% 40%,#000 25%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 65% at 50% 40%,#000 25%,transparent 78%);
+}
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   2. LAYOUT PRIMITIVES
+   ============================================================ */
+main{position:relative;z-index:2}
+.wrap{width:min(100% - 44px,var(--maxw));margin-inline:auto}
+.sec{padding:clamp(84px,11vw,148px) 0;position:relative}
+.sec--tight{padding:clamp(56px,7vw,88px) 0}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--acc);padding:8px 14px;border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);
+  border-radius:999px;background:color-mix(in srgb,var(--acc) 8%,transparent);
+}
+.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+
+h1,h2,h3,h4{line-height:1.22;letter-spacing:-.03em;font-weight:800}
+.h-xl{font-size:clamp(34px,5.4vw,68px);font-weight:850;letter-spacing:-.042em}
+.h-lg{font-size:clamp(27px,3.7vw,45px);font-weight:800;letter-spacing:-.036em}
+.h-md{font-size:clamp(20px,2.3vw,28px);font-weight:750;letter-spacing:-.028em}
+.h-sm{font-size:clamp(16px,1.6vw,19px);font-weight:700;letter-spacing:-.02em}
+.lead{font-size:clamp(15.5px,1.6vw,18.5px);color:var(--txt2);line-height:1.85;max-width:74ch}
+.small{font-size:13.5px;color:var(--txt3);line-height:1.7}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.hl{color:var(--acc);font-weight:700}
+.hl2{color:var(--c2);font-weight:700}
+.strike{color:var(--txt3);text-decoration:line-through;text-decoration-color:var(--red)}
+
+.sec-head{margin-bottom:clamp(38px,5vw,64px)}
+.sec-head .h-lg{margin:20px 0 16px}
+
+/* card */
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  border:1px solid var(--line);border-radius:var(--r2);
+  padding:clamp(20px,2.6vw,32px);position:relative;overflow:hidden;
+}
+.card--flat{background:var(--panel);border-radius:var(--r)}
+.card__tag{
+  font:600 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--acc);
+  text-transform:uppercase;display:block;margin-bottom:12px
+}
+.grid{display:grid;gap:clamp(14px,1.6vw,20px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:clamp(48px,6vw,80px) 0}
+
+/* ============================================================
+   3. REVEAL / MOTION
+   ============================================================ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+.rv-d4{transition-delay:.32s}.rv-d5{transition-delay:.4s}.rv-d6{transition-delay:.48s}
+.rv-l{opacity:0;transform:translateX(-24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv-l.in{opacity:1;transform:none}
+.rv-s{opacity:0;transform:scale(.94);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv-s.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.rv-l,.rv-s{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.06s!important}
+}
+
+/* ============================================================
+   4. CHROME : progress, rail, topbar
+   ============================================================ */
+.prog{position:fixed;top:0;left:0;height:2px;z-index:60;
+  background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3));width:0;
+  box-shadow:0 0 14px rgba(92,232,198,.5)}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:55;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,34px);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(4,6,13,.86),rgba(4,6,13,0));
+  transform:translateY(-110%);transition:transform .5s var(--ease)
+}
+.topbar.on{transform:none}
+.topbar__name{font:800 14.5px/1 var(--sans);letter-spacing:-.02em}
+.topbar__name span{color:var(--txt3);font-weight:600;margin-left:9px;font-size:12.5px;letter-spacing:0}
+.topbar__nav{display:flex;gap:4px;flex-wrap:wrap}
+.topbar__nav a{
+  font:600 12.5px/1 var(--sans);color:var(--txt2);padding:8px 12px;border-radius:8px;
+  text-decoration:none;transition:.25s;white-space:nowrap
+}
+.topbar__nav a:hover{color:var(--txt);background:var(--panel2)}
+.topbar__nav a.act{color:var(--c1);background:rgba(92,232,198,.1)}
+@media(max-width:820px){.topbar__nav{display:none}}
+
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:54;
+  display:flex;flex-direction:column;gap:13px;opacity:0;transition:opacity .5s}
+.rail.on{opacity:1}
+.rail button{display:flex;align-items:center;gap:10px;flex-direction:row-reverse}
+.rail i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:.3s;display:block}
+.rail button.act i{background:var(--c1);box-shadow:0 0 12px var(--c1);transform:scale(1.5)}
+.rail span{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--txt3);
+  opacity:0;transform:translateX(8px);transition:.3s;white-space:nowrap}
+.rail button:hover span,.rail button.act span{opacity:1;transform:none;color:var(--txt2)}
+@media(max-width:1120px){.rail{display:none}}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;
+  justify-content:center;text-align:center;overflow:hidden;z-index:3}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero__vig{position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 50%,transparent 20%,rgba(4,6,13,.82) 78%)}
+.hero__in{position:relative;z-index:4;width:min(100% - 40px,980px)}
+
+.hero__stage{min-height:clamp(300px,52vh,430px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:22px}
+
+/* stage A : counter + dots */
+.dotfield{display:grid;grid-template-columns:repeat(auto-fill,minmax(0,1fr));
+  gap:clamp(5px,.85vw,10px);width:min(100%,660px);margin-inline:auto}
+.dotfield i{aspect-ratio:1;border-radius:50%;background:var(--c1);display:block;
+  box-shadow:0 0 9px rgba(92,232,198,.65);opacity:0;transform:scale(0);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),background .7s,box-shadow .7s}
+.dotfield i.on{opacity:1;transform:scale(1)}
+.dotfield i.off{background:#232c3f;box-shadow:none;opacity:.55}
+.dotfield i.keep{background:var(--c2);box-shadow:0 0 16px rgba(243,198,94,.9);transform:scale(1.18)}
+
+.bignum{font:850 clamp(58px,13vw,148px)/1 var(--sans);letter-spacing:-.055em;
+  background:linear-gradient(180deg,#fff,#8fb0c9);-webkit-background-clip:text;
+  background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.bignum small{font-size:.26em;color:var(--txt3);-webkit-text-fill-color:var(--txt3);
+  font-weight:700;margin-left:10px;letter-spacing:0}
+
+.hero__line{font-size:clamp(16px,2.2vw,25px);font-weight:650;color:var(--txt2);letter-spacing:-.02em}
+.hero__line b{color:var(--txt);font-weight:800}
+.hero__line em{color:var(--c2);font-style:normal;font-weight:800}
+
+.hero__title{font-size:clamp(38px,7.4vw,92px);font-weight:850;letter-spacing:-.05em;line-height:1.05}
+.hero__title span{display:block;background:linear-gradient(100deg,#fff 10%,var(--c1) 52%,var(--c2) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__sub{margin-top:20px;font-size:clamp(14.5px,1.7vw,18px);color:var(--txt2);font-weight:500}
+.hero__meta{margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{font:600 12px/1 var(--sans);color:var(--txt2);padding:9px 14px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel);white-space:nowrap}
+.chip b{color:var(--c1);font-weight:750}
+
+.hero__cta{margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;
+  font:700 14px/1 var(--sans);border:1px solid var(--line2);transition:.3s var(--ease);
+  text-decoration:none;background:var(--panel)}
+.btn:hover{background:var(--panel2);transform:translateY(-2px);border-color:var(--c1)}
+.btn--pri{background:linear-gradient(100deg,var(--c1),#3fd0c0);color:#04211c;border-color:transparent;
+  box-shadow:0 12px 34px -12px rgba(92,232,198,.7)}
+.btn--pri:hover{box-shadow:0 18px 44px -12px rgba(92,232,198,.85);background:linear-gradient(100deg,#6ff2d2,#4adcc9)}
+
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:9px;opacity:0;transition:opacity .8s .4s}
+.scrollcue.on{opacity:1}
+.scrollcue span{font:600 10px/1 var(--mono);letter-spacing:.25em;color:var(--txt3)}
+.scrollcue i{width:1px;height:44px;background:linear-gradient(180deg,var(--c1),transparent);
+  animation:cue 1.9s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  46%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.skip{position:absolute;bottom:26px;right:clamp(16px,3vw,34px);z-index:6;
+  font:600 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--txt3);
+  padding:9px 14px;border:1px solid var(--line);border-radius:999px;transition:.3s}
+.skip:hover{color:var(--txt);border-color:var(--line2)}
+.skip.gone{opacity:0;pointer-events:none}
+
+/* ============================================================
+   6. INTERLUDE (full-bleed attention breaks)
+   ============================================================ */
+.itl{min-height:clamp(78vh,88vh,100svh);display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;padding:80px 0}
+.itl::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 55% at 50% 50%,var(--glow,rgba(92,232,198,.15)),transparent 70%)}
+.itl__in{position:relative;z-index:2;width:min(100% - 40px,900px)}
+.itl__k{font:700 11px/1 var(--mono);letter-spacing:.3em;color:var(--acc);margin-bottom:26px;display:block}
+.itl__big{font-size:clamp(30px,5.6vw,66px);font-weight:850;letter-spacing:-.045em;line-height:1.16}
+.itl__big em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--c2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.itl__p{margin-top:26px;font-size:clamp(14.5px,1.7vw,18px);color:var(--txt2);line-height:1.85;
+  max-width:62ch;margin-inline:auto}
+.itl__hint{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 var(--sans);
+  color:var(--txt2);padding:12px 20px;border:1px dashed var(--line2);border-radius:999px}
+.itl__hint b{color:var(--acc)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pl 1.7s infinite}
+@keyframes pl{0%,100%{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}
+  60%{opacity:.65;box-shadow:0 0 0 12px transparent}}
+
+/* ============================================================
+   7. CASE HEADER
+   ============================================================ */
+.case{position:relative}
+.case-hd{padding:clamp(70px,9vw,120px) 0 clamp(30px,4vw,50px);position:relative}
+.case-hd__no{font:850 clamp(64px,14vw,190px)/.8 var(--sans);letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 34%,transparent);
+  position:absolute;top:clamp(28px,4vw,50px);right:0;pointer-events:none;user-select:none}
+@media(max-width:760px){.case-hd__no{display:none}}
+.case-hd__game{font:700 12px/1 var(--mono);letter-spacing:.24em;color:var(--txt3);margin-bottom:14px}
+.case-hd h2{font-size:clamp(30px,4.8vw,58px);letter-spacing:-.042em;margin-bottom:18px}
+.case-hd h2 em{font-style:normal;color:var(--acc)}
+.case-hd__role{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.role{font:600 11.5px/1 var(--mono);letter-spacing:.08em;padding:8px 13px;border-radius:7px;
+  background:color-mix(in srgb,var(--acc) 11%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 26%,transparent);color:var(--acc)}
+
+.qbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:34px}
+.qbar--2{grid-template-columns:repeat(2,1fr)}
+.qbar div{background:var(--bg2);padding:18px 16px}
+.qbar dt{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--txt3);margin-bottom:9px}
+.qbar dd{font-size:14px;font-weight:700;color:var(--txt);line-height:1.5}
+@media(max-width:760px){.qbar{grid-template-columns:repeat(2,1fr)}}
+
+/* ============================================================
+   8. CHARTS  (generic)
+   ============================================================ */
+.chartbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);
+  padding:clamp(20px,2.6vw,34px)}
+.chart-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;
+  flex-wrap:wrap;margin-bottom:28px}
+.chart-hd h4{font-size:17px;font-weight:750}
+.chart-hd p{font-size:12.5px;color:var(--txt3);margin-top:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--txt2);font-weight:600}
+.legend i{width:11px;height:11px;border-radius:3px;display:block}
+
+/* bar chart : revenue */
+.bars{display:flex;align-items:flex-end;gap:clamp(14px,3vw,46px);height:clamp(200px,26vw,300px);
+  padding-bottom:2px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;height:100%}
+.bar__v{font:800 clamp(14px,1.9vw,22px)/1 var(--sans);font-variant-numeric:tabular-nums;
+  opacity:0;transform:translateY(8px);transition:.6s .5s var(--ease)}
+.bar.in .bar__v{opacity:1;transform:none}
+.bar__col{width:100%;max-width:120px;border-radius:8px 8px 0 0;height:0;
+  transition:height 1.25s var(--ease);position:relative;
+  background:linear-gradient(180deg,var(--bc,var(--c1)),color-mix(in srgb,var(--bc,var(--c1)) 22%,transparent))}
+.bar__col::after{content:"";position:absolute;inset:0;border-radius:8px 8px 0 0;
+  border:1px solid color-mix(in srgb,var(--bc,var(--c1)) 55%,transparent);border-bottom:0}
+.bar__lb{font-size:12px;color:var(--txt2);font-weight:650;text-align:center;
+  position:absolute;bottom:-34px;left:0;right:0}
+.bar__wrap{position:relative;width:100%;display:flex;justify-content:center;flex:0 0 auto}
+.barlabels{display:flex;gap:clamp(14px,3vw,46px);margin-top:14px}
+.barlabels div{flex:1;text-align:center;font-size:12.5px;color:var(--txt2);font-weight:650}
+.barlabels em{display:block;font-style:normal;font-size:11px;color:var(--red);font-weight:700;margin-top:5px;
+  font-family:var(--mono)}
+
+/* TAM SAM SOM */
+.tsm{display:flex;flex-direction:column;gap:12px}
+.tsm__row{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center}
+.tsm__k{font:800 13px/1 var(--mono);letter-spacing:.1em;color:var(--txt3)}
+.tsm__bar{height:54px;border-radius:10px;display:flex;align-items:center;padding:0 16px;
+  width:0;transition:width 1.3s var(--ease);overflow:hidden;white-space:nowrap;
+  border:1px solid var(--line2)}
+.tsm__bar b{font-size:14px;font-weight:750}
+.tsm__bar span{font-size:12px;color:var(--txt2);margin-left:10px;font-weight:600}
+@media(max-width:560px){.tsm__row{grid-template-columns:60px 1fr;gap:10px}.tsm__bar{padding:0 10px}
+  .tsm__bar b{font-size:12.5px}.tsm__bar span{display:none}}
+
+/* line/area chart svg */
+.svgchart{width:100%;height:auto;overflow:visible}
+.svgchart .grid-l{stroke:rgba(255,255,255,.07);stroke-width:1}
+.svgchart .axis-t{fill:var(--txt3);font-size:10px;font-family:var(--mono)}
+.dash{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s var(--ease)}
+.in .dash,.dash.in{stroke-dashoffset:0}
+
+/* ============================================================
+   9. LOOP DIAGRAM (power inflation)
+   ============================================================ */
+.loop{position:relative;width:100%;max-width:560px;aspect-ratio:1/.86;margin-inline:auto}
+.loop__c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;
+  width:150px}
+.loop__c b{display:block;font-size:15px;font-weight:800;color:var(--red);letter-spacing:-.02em}
+.loop__c span{font-size:11px;color:var(--txt3);font-family:var(--mono);letter-spacing:.1em}
+.loop__n{position:absolute;width:clamp(126px,20vw,168px);padding:14px 14px;border-radius:12px;
+  background:var(--bg3);border:1px solid var(--line);transition:.45s var(--ease);text-align:center}
+.loop__n b{display:block;font-size:13px;font-weight:750;margin-bottom:6px;color:var(--txt)}
+.loop__n p{font-size:11px;color:var(--txt3);line-height:1.55}
+.loop__n.act{border-color:var(--red);background:rgba(255,84,112,.1);
+  box-shadow:0 0 34px -8px rgba(255,84,112,.5);transform:scale(1.05)}
+.loop__n[data-pos="t"]{top:0;left:50%;transform:translateX(-50%)}
+.loop__n[data-pos="t"].act{transform:translateX(-50%) scale(1.05)}
+.loop__n[data-pos="r"]{top:50%;right:0;transform:translateY(-50%)}
+.loop__n[data-pos="r"].act{transform:translateY(-50%) scale(1.05)}
+.loop__n[data-pos="b"]{bottom:0;left:50%;transform:translateX(-50%)}
+.loop__n[data-pos="b"].act{transform:translateX(-50%) scale(1.05)}
+.loop__n[data-pos="l"]{top:50%;left:0;transform:translateY(-50%)}
+.loop__n[data-pos="l"].act{transform:translateY(-50%) scale(1.05)}
+.loop svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:640px){
+  .loop{aspect-ratio:auto;display:grid;gap:10px;max-width:none}
+  .loop svg,.loop__c{display:none}
+  .loop__n{position:static!important;width:100%!important;transform:none!important}
+  .loop__n.act{transform:none!important}
+}
+
+/* ============================================================
+   10. CHARACTER GRID (86 → 8)
+   ============================================================ */
+.chargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:6px;
+  padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r)}
+.chargrid i{aspect-ratio:1;border-radius:5px;background:#1b2333;transition:.5s var(--ease);
+  transition-delay:calc(var(--i)*7ms);display:block}
+.chargrid.lit i{background:linear-gradient(150deg,#2b7fff,#7dd3fc)}
+.chargrid.lit i[data-r="s"]{background:linear-gradient(150deg,#f3c65e,#ff8a5c)}
+.chargrid.lit i[data-r="o"]{background:linear-gradient(150deg,#7c6cff,#a78bfa)}
+.chargrid.done i.dim{opacity:.16;transform:scale(.8);filter:grayscale(.35)}
+.chargrid.done i.use{background:linear-gradient(150deg,var(--c1),var(--c2));
+  box-shadow:0 0 16px -2px rgba(92,232,198,.8);transform:scale(1.06)}
+.cg-stat{display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;margin-top:22px}
+.cg-stat div b{display:block;font:850 clamp(24px,3.4vw,38px)/1 var(--sans);letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums}
+.cg-stat div span{font-size:12px;color:var(--txt3);font-weight:600}
+
+/* ============================================================
+   11. TABS / SWITCHER
+   ============================================================ */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}
+.tab{padding:11px 17px;border-radius:10px;font:650 13px/1 var(--sans);color:var(--txt2);
+  border:1px solid var(--line);background:var(--panel);transition:.28s var(--ease);white-space:nowrap}
+.tab:hover{color:var(--txt);border-color:var(--line2)}
+.tab.act{color:#04211c;background:var(--acc);border-color:transparent;font-weight:750;
+  box-shadow:0 8px 26px -10px color-mix(in srgb,var(--acc) 85%,transparent)}
+.tabpane{display:none;animation:fade .5s var(--ease)}
+.tabpane.act{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   12. STEPPER (content flow)
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,16px);position:relative}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:.4s var(--ease)}
+.step:hover{border-color:color-mix(in srgb,var(--acc) 45%,transparent);transform:translateY(-4px)}
+.step__n{font:700 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--acc);padding:15px 17px 0}
+.step__t{padding:9px 17px 13px;font-size:15px;font-weight:750}
+.step__t span{display:block;font-size:12px;color:var(--txt2);font-weight:550;margin-top:4px}
+.step__b{padding:14px 17px;background:color-mix(in srgb,var(--acc) 9%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--acc) 20%,transparent);
+  font-size:12.5px;color:var(--txt2);line-height:1.65}
+.step--br{grid-column:3;margin-top:12px;border-style:dashed}
+@media(max-width:900px){.step--br{grid-column:auto}}
+
+/* ============================================================
+   13. DIFFICULTY CURVE (interactive)
+   ============================================================ */
+.diff{display:grid;grid-template-columns:1.35fr .85fr;gap:clamp(18px,2.4vw,30px);align-items:start}
+@media(max-width:980px){.diff{grid-template-columns:1fr}}
+.diff__plot{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);padding:22px}
+.diff__svg{width:100%;height:auto;overflow:visible}
+.diff__svg .seg{transition:opacity .35s,filter .35s}
+.diff__svg.hov .seg{opacity:.18}
+.diff__svg.hov .seg.on{opacity:1}
+.diff__svg #diffLine,.diff__svg #diffArea{transition:opacity .35s}
+.diff__svg.hov #diffLine{opacity:.22}
+.diff__svg.hov #diffArea{opacity:.3!important}
+.diff__svg .band{transition:opacity .35s;opacity:0}
+.diff__svg .band.on{opacity:1}
+.seglist{display:flex;flex-direction:column;gap:8px}
+.seg-btn{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:flex-start;text-align:left;
+  padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  transition:.3s var(--ease)}
+.seg-btn:hover,.seg-btn.act{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 10%,transparent)}
+.seg-btn i{width:4px;align-self:stretch;border-radius:4px;background:var(--sc);min-height:34px}
+.seg-btn b{display:block;font-size:13.5px;font-weight:750;margin-bottom:4px}
+.seg-btn p{font-size:11.5px;color:var(--txt3);line-height:1.6}
+.seg-btn.act p{color:var(--txt2)}
+
+.rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+@media(max-width:760px){.rewards{grid-template-columns:1fr}}
+.rw{padding:18px;border-radius:12px;border:1px dashed var(--rc);background:color-mix(in srgb,var(--rc) 7%,transparent)}
+.rw b{display:block;font-size:14px;font-weight:800;color:var(--rc);margin-bottom:8px}
+.rw p{font-size:12.5px;color:var(--txt2);line-height:1.68}
+
+/* ============================================================
+   14. COMPARE TABLE
+   ============================================================ */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{font:700 11.5px/1 var(--mono);letter-spacing:.14em;color:var(--txt3);
+  border-bottom:1px solid var(--line2);white-space:nowrap}
+.cmp thead th:nth-child(3){color:var(--c1)}
+.cmp tbody th{font-weight:700;color:var(--txt2);font-size:12.5px;white-space:nowrap;width:1%}
+.cmp td:nth-child(2){color:var(--txt3)}
+.cmp td:nth-child(3){color:var(--txt);font-weight:650;
+  background:linear-gradient(90deg,rgba(92,232,198,.075),rgba(92,232,198,.02))}
+.cmp tbody tr{opacity:0;transform:translateY(14px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cmp tbody tr.in{opacity:1;transform:none}
+.cmp--plain td:nth-child(3){background:none;color:inherit;font-weight:inherit}
+.cmp--plain thead th:nth-child(3){color:var(--txt3)}
+.tblwrap{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);
+  padding:6px 8px}
+.tblwrap table{min-width:640px}
+
+/* ============================================================
+   15. SWOT
+   ============================================================ */
+.swot{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.swot{grid-template-columns:1fr}}
+.sw{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg2);
+  position:relative;overflow:hidden}
+.sw::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--wc)}
+.sw__k{font:850 30px/1 var(--sans);color:color-mix(in srgb,var(--wc) 45%,transparent);
+  position:absolute;top:16px;right:20px;letter-spacing:-.04em}
+.sw h5{font-size:13px;font-weight:750;color:var(--wc);margin-bottom:14px;letter-spacing:.02em}
+.sw li{list-style:none;font-size:13.5px;color:var(--txt2);padding-left:16px;position:relative;margin-bottom:8px}
+.sw li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--wc)}
+
+/* ============================================================
+   16. KPI GAUGES
+   ============================================================ */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,18px)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;text-align:center}
+.kpi__ring{width:120px;height:120px;margin:0 auto 16px;position:relative}
+.kpi__ring svg{transform:rotate(-90deg)}
+.kpi__ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.kpi__ring .bgc{stroke:rgba(255,255,255,.07)}
+.kpi__ring .fgc{stroke:var(--kc);transition:stroke-dashoffset 1.6s var(--ease)}
+.kpi__ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:850 27px/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--kc)}
+.kpi h5{font-size:14px;font-weight:750;margin-bottom:8px;line-height:1.45}
+.kpi p{font-size:11.5px;color:var(--txt3);line-height:1.6}
+
+/* ============================================================
+   17. ELEMENT SIMULATOR (Genshin)
+   ============================================================ */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.2vw,26px);align-items:start}
+@media(max-width:940px){.sim{grid-template-columns:1fr}}
+.simbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,2.4vw,28px)}
+.simbox h4{font-size:15px;font-weight:750;margin-bottom:4px}
+.simbox>p.small{margin-bottom:20px}
+
+.pwr{display:flex;gap:8px;margin-bottom:18px}
+.pwr button{flex:1;padding:12px 6px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);font:700 12.5px/1.4 var(--sans);color:var(--txt2);transition:.28s}
+.pwr button span{display:block;font:600 10px/1 var(--mono);color:var(--txt3);margin-top:5px;letter-spacing:.06em}
+.pwr button.act{background:rgba(125,211,252,.14);border-color:var(--gi);color:var(--gi)}
+.pwr button.act span{color:var(--gi);opacity:.8}
+
+.els{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:20px}
+@media(max-width:520px){.els{grid-template-columns:repeat(4,1fr)}}
+.el{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transition:.26s var(--ease);position:relative;padding:4px}
+.el:hover{transform:translateY(-3px);border-color:var(--ec)}
+.el__d{width:19px;height:19px;border-radius:50%;background:var(--ec);
+  box-shadow:0 0 14px -1px var(--ec)}
+.el__n{font:700 10.5px/1 var(--sans);color:var(--txt2)}
+.el.no{opacity:.45}
+.el.no::after{content:"우선부착 X";position:absolute;bottom:3px;font:600 7.5px/1 var(--mono);color:var(--red)}
+
+.slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.slot{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;
+  min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.slot__k{font:700 9.5px/1 var(--mono);letter-spacing:.14em;color:var(--txt3)}
+.slot__d{width:30px;height:30px;border-radius:50%;background:#1b2333;transition:.35s}
+.slot__d.on{box-shadow:0 0 20px -2px var(--sc)}
+.slot__v{font:700 11px/1 var(--mono);color:var(--txt2)}
+.gauge{height:6px;border-radius:6px;background:rgba(255,255,255,.08);width:100%;overflow:hidden}
+.gauge i{display:block;height:100%;width:0;border-radius:6px;background:var(--sc,var(--c1))}
+
+.result{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--bg3);
+  min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.result b{font-size:21px;font-weight:850;letter-spacing:-.03em}
+.result .rk{font:700 10px/1 var(--mono);letter-spacing:.16em;padding:5px 9px;border-radius:5px;
+  align-self:flex-start}
+.result p{font-size:12.5px;color:var(--txt2);line-height:1.65}
+.simlog{margin-top:14px;max-height:110px;overflow-y:auto;font:600 11px/1.9 var(--mono);color:var(--txt3)}
+.simlog b{color:var(--gi)}
+
+/* matrix */
+.mtx{width:100%;border-collapse:collapse;font-size:11.5px;min-width:560px}
+.mtx th,.mtx td{border:1px solid rgba(255,255,255,.07);padding:9px 4px;text-align:center;
+  transition:.25s;font-weight:650}
+.mtx thead th{font:700 10px/1.3 var(--mono);color:var(--txt3);background:var(--bg3)}
+.mtx tbody th{font:700 10.5px/1 var(--sans);color:var(--txt2);background:var(--bg3);width:56px}
+.mtx td{color:var(--txt2);cursor:default}
+.mtx td.hi{outline:2px solid var(--gi);outline-offset:-2px;color:#fff;font-weight:800;
+  box-shadow:inset 0 0 22px rgba(125,211,252,.3)}
+.mtx tr.rowhi th,.mtx td.colhi{background:rgba(125,211,252,.09)}
+.r-amp{background:rgba(92,232,198,.13);color:#8df0dc}
+.r-tra{background:rgba(139,124,255,.14);color:#b7aeff}
+.r-swi{background:rgba(110,231,183,.1);color:#8fe6c2}
+.r-cry{background:rgba(243,198,94,.13);color:#f5d38a}
+.r-qui{background:rgba(163,230,53,.13);color:#c8ee7a}
+.r-non{color:var(--txt3);background:rgba(255,255,255,.015)}
+.r-nop{color:#6b5a70;background:rgba(255,255,255,.01);font-size:9.5px}
+
+/* ============================================================
+   18. PIPELINE (system breakdown)
+   ============================================================ */
+.pipe{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.pipe button{flex:1;min-width:130px;padding:16px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);text-align:left;transition:.3s var(--ease);position:relative}
+.pipe button span{font:700 10px/1 var(--mono);letter-spacing:.14em;color:var(--txt3);display:block;margin-bottom:8px}
+.pipe button b{font-size:14px;font-weight:750;color:var(--txt2)}
+.pipe button.act{background:rgba(125,211,252,.11);border-color:var(--gi)}
+.pipe button.act b{color:var(--gi)}
+.pipe button.act span{color:var(--gi);opacity:.75}
+.pipe button::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);
+  width:8px;height:1px;background:var(--line2);z-index:2}
+.pipe button:last-child::after{display:none}
+@media(max-width:700px){.pipe button::after{display:none}}
+
+.pdetail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px)}
+@media(max-width:860px){.pdetail{grid-template-columns:1fr}}
+.deflist dt{font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--acc);margin-bottom:8px}
+.deflist dd{font-size:13.5px;color:var(--txt2);line-height:1.75;margin-bottom:20px}
+.deflist dd:last-child{margin-bottom:0}
+.flowlist{counter-reset:f}
+.flowlist li{list-style:none;position:relative;padding-left:36px;margin-bottom:14px;
+  font-size:13px;color:var(--txt2);line-height:1.7}
+.flowlist li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:1px;
+  width:23px;height:23px;border-radius:7px;background:color-mix(in srgb,var(--acc) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);color:var(--acc);
+  font:700 11px/21px var(--mono);text-align:center}
+
+.vartbl{width:100%;border-collapse:collapse;font-size:12px}
+.vartbl th,.vartbl td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line)}
+.vartbl thead th{font:700 10px/1 var(--mono);letter-spacing:.13em;color:var(--txt3)}
+.vartbl td:nth-child(2){font-family:var(--mono);color:var(--gi);font-size:11px}
+.vartbl td:nth-child(3){font-family:var(--mono);color:var(--txt3);font-size:10.5px;text-align:right}
+.vartbl tbody tr:last-child td{border-bottom:0}
+
+/* packet chips */
+.pkt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pkt span{font:600 10.5px/1 var(--mono);padding:7px 10px;border-radius:6px;
+  background:rgba(139,124,255,.1);border:1px solid rgba(139,124,255,.26);color:#b7aeff}
+
+/* ============================================================
+   19. FORMULA
+   ============================================================ */
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;
+  padding:clamp(24px,3.4vw,44px);background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r2);font-family:var(--mono)}
+.fterm{padding:11px 14px;border-radius:9px;background:var(--panel);border:1px solid var(--line);
+  font-size:12.5px;font-weight:600;color:var(--txt2);transition:.4s var(--ease);white-space:nowrap;cursor:default}
+.fterm:hover,.fterm.hot{background:rgba(125,211,252,.16);border-color:var(--gi);color:#fff;transform:translateY(-3px)}
+.fop{color:var(--txt3);font-size:15px;font-weight:700}
+
+/* ============================================================
+   20. TIMELINE (monster meta)
+   ============================================================ */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--line2) 12%,var(--line2) 88%,transparent)}
+.tlitem{position:relative;padding-bottom:30px}
+.tlitem:last-child{padding-bottom:0}
+.tlitem::before{content:"";position:absolute;left:-26px;top:6px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--tc,var(--line2));transition:.4s}
+.tlitem.in::before{background:var(--tc);box-shadow:0 0 16px -2px var(--tc)}
+.tlitem time{font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--tc)}
+.tlitem b{display:block;font-size:15px;font-weight:750;margin:7px 0 6px}
+.tlitem p{font-size:12.5px;color:var(--txt3);line-height:1.7}
+
+/* ============================================================
+   21. PARRY MINIGAME (WuWa)
+   ============================================================ */
+.pg{background:linear-gradient(165deg,rgba(251,146,60,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(251,146,60,.24);border-radius:var(--r2);padding:clamp(20px,3vw,36px)}
+.pg__hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  flex-wrap:wrap;margin-bottom:26px}
+.pg__hd h4{font-size:18px;font-weight:800}
+.pg__hd p{font-size:13px;color:var(--txt2);margin-top:7px;max-width:52ch;line-height:1.7}
+.pg__track{position:relative;height:62px;border-radius:12px;background:var(--bg3);
+  border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.pg__zone{position:absolute;top:0;bottom:0;transition:opacity .2s}
+.pg__zone--prep{background:rgba(255,255,255,.05);border-left:1px dashed var(--line2)}
+.pg__zone--win{background:linear-gradient(180deg,rgba(251,146,60,.36),rgba(251,146,60,.14));
+  border-left:1px solid var(--ww);border-right:1px solid var(--ww);
+  box-shadow:0 0 30px -4px rgba(251,146,60,.55)}
+.pg__zone em{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-style:normal;
+  font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--ww);white-space:nowrap}
+.pg__zone--prep em{color:var(--txt3)}
+@media(max-width:620px){
+  .pg__zone em{font-size:7.5px;letter-spacing:.02em}
+  .pg__zone--prep em{display:none}
+  .pg__lbl{font-size:8px}
+}
+.pg__head{position:absolute;top:0;bottom:0;width:3px;background:#fff;
+  box-shadow:0 0 18px 3px rgba(255,255,255,.8);border-radius:3px;left:0}
+.pg__lbl{position:absolute;left:12px;bottom:7px;font:700 9.5px/1 var(--mono);
+  letter-spacing:.13em;color:var(--txt3)}
+.pg__btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.pgb{padding:15px 26px;border-radius:12px;font:750 14px/1 var(--sans);border:1px solid var(--line2);
+  transition:.24s var(--ease);background:var(--panel)}
+.pgb--parry{background:linear-gradient(100deg,var(--ww),#f97316);color:#22120a;border-color:transparent;
+  box-shadow:0 12px 30px -12px rgba(251,146,60,.8)}
+.pgb--parry:active{transform:scale(.96)}
+.pgb--dodge{color:var(--sky);border-color:rgba(125,211,252,.4);background:rgba(125,211,252,.08)}
+.pgb:disabled{opacity:.4;cursor:not-allowed}
+.pg__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.pg__stats{grid-template-columns:repeat(2,1fr)}}
+.pgs{background:var(--bg3);border:1px solid var(--line);border-radius:11px;padding:14px}
+.pgs>span{font:700 9.5px/1 var(--mono);letter-spacing:.13em;color:var(--txt3);display:block;margin-bottom:9px}
+.pgs b span{display:inline;font-family:var(--sans)}
+.pgs b{font:800 22px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  white-space:nowrap;display:block}
+.pg__bar{height:9px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.pg__bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--ww));
+  transition:width .45s var(--ease);border-radius:9px}
+.pg__msg{margin-top:20px;padding:15px 18px;border-radius:11px;font-size:13.5px;font-weight:650;
+  border:1px solid var(--line);background:var(--bg3);color:var(--txt2);min-height:52px;
+  display:block;line-height:1.65;transition:.3s}
+.pg__msg b{margin-right:4px}
+.pg__msg.ok{border-color:var(--ww);background:rgba(251,146,60,.13);color:#fed7aa}
+.pg__msg.ng{border-color:var(--red);background:rgba(255,84,112,.11);color:#ffc2cd}
+.pg__msg.dg{border-color:var(--sky);background:rgba(125,211,252,.1);color:#bae6fd}
+.shake{animation:shk .34s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}
+  40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ============================================================
+   22. RANGE DIAGRAM / TARGETING
+   ============================================================ */
+.figbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r2);
+  padding:clamp(18px,2.4vw,30px)}
+.figcap{font-size:12px;color:var(--txt3);margin-top:16px;line-height:1.7}
+.tg-ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.enemy{transition:transform 2.6s var(--ease)}
+.listbox{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.listbox span{font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--txt3)}
+.listbox i{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font:700 12px/1 var(--mono);font-style:normal;background:var(--panel);border:1px solid var(--line);
+  color:var(--txt2);transition:.5s var(--ease)}
+.listbox i.top{background:rgba(251,146,60,.18);border-color:var(--ww);color:var(--ww)}
+
+/* ============================================================
+   23. GANTT (deal cycle)
+   ============================================================ */
+.gantt{display:flex;flex-direction:column;gap:14px}
+.grow{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center}
+@media(max-width:620px){.grow{grid-template-columns:88px 1fr;gap:9px}}
+.grow__k{font-size:12px;font-weight:700;color:var(--txt2);line-height:1.4}
+.grow__k span{display:block;font:600 9.5px/1 var(--mono);color:var(--txt3);margin-top:4px}
+.gtrack{position:relative;height:30px;background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden}
+.gseg{position:absolute;top:0;bottom:0;border-radius:6px;width:0;transition:width 1s var(--ease),left 1s var(--ease);
+  display:flex;align-items:center;padding-left:9px;font:700 9.5px/1 var(--mono);letter-spacing:.06em;
+  color:rgba(0,0,0,.62);white-space:nowrap;overflow:hidden}
+.gs-on{background:linear-gradient(90deg,#93b8f5,#7ba3e8)}
+.gs-buff{background:linear-gradient(90deg,#7ee0a8,#5fcf90)}
+.gs-dmg{background:linear-gradient(90deg,#ffb385,var(--ww));color:rgba(0,0,0,.7)}
+.gaxis{display:flex;justify-content:space-between;margin-top:6px;padding-left:146px;
+  font:600 9.5px/1 var(--mono);color:var(--txt3)}
+@media(max-width:620px){.gaxis{padding-left:97px}}
+
+/* ============================================================
+   24. MISC BLOCKS
+   ============================================================ */
+.quote{border-left:2px solid var(--acc);padding:6px 0 6px 26px;
+  font-size:clamp(17px,2.3vw,25px);font-weight:700;letter-spacing:-.028em;line-height:1.62}
+.quote small{display:block;font-size:13px;color:var(--txt3);font-weight:600;margin-top:14px;letter-spacing:0}
+
+.bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px)}
+@media(max-width:700px){.bignums{grid-template-columns:1fr}}
+.bn{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+.bn b{display:block;font:850 clamp(30px,4.4vw,46px)/1 var(--sans);letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;color:var(--nc,var(--c1));margin-bottom:11px}
+.bn span{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.bn p{font-size:12px;color:var(--txt3);line-height:1.65}
+
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.mini{grid-template-columns:1fr}}
+.mn{padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg2)}
+.mn b{display:block;font-size:14px;font-weight:750;margin-bottom:9px;color:var(--mc,var(--txt))}
+.mn p{font-size:12.5px;color:var(--txt2);line-height:1.7}
+.mn ul{margin-top:9px}
+.mn li{list-style:none;font-size:12px;color:var(--txt3);padding-left:13px;position:relative;margin-bottom:5px;line-height:1.6}
+.mn li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;
+  background:var(--mc,var(--txt3))}
+
+.bench{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.8vw,20px)}
+@media(max-width:820px){.bench{grid-template-columns:1fr}}
+.bench .card{display:flex;flex-direction:column;gap:16px}
+.bench__g{font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--c2)}
+.bench__t{font-size:20px;font-weight:800;letter-spacing:-.028em}
+.bench dl{display:grid;grid-template-columns:74px 1fr;gap:9px 14px;font-size:12.5px}
+.bench dt{font:700 10px/1.6 var(--mono);letter-spacing:.1em;color:var(--txt3)}
+.bench dd{color:var(--txt2);line-height:1.65}
+.bench__apply{border-top:1px solid var(--line);padding-top:15px}
+.bench__apply strong{display:block;font-size:11.5px;font-weight:750;margin-bottom:8px;letter-spacing:.04em}
+.bench__apply li{list-style:none;font-size:12px;color:var(--txt2);padding-left:15px;position:relative;
+  margin-bottom:6px;line-height:1.6}
+.bench__apply li::before{content:"→";position:absolute;left:0;color:var(--c1);font-weight:700}
+.bench__apply--chg li::before{content:"↻";color:var(--c2)}
+
+/* thesis layers */
+.layers{display:flex;flex-direction:column;gap:12px}
+.layer{display:grid;grid-template-columns:64px 1fr auto;gap:clamp(14px,2vw,26px);align-items:center;
+  padding:clamp(20px,2.6vw,30px);border-radius:var(--r2);border:1px solid var(--line);
+  background:var(--bg2);transition:.45s var(--ease);position:relative;overflow:hidden;text-align:left;width:100%}
+.layer::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 13%,transparent),transparent 62%);
+  opacity:0;transition:.45s}
+.layer:hover,.layer.act{border-color:color-mix(in srgb,var(--lc) 52%,transparent);transform:translateX(6px)}
+.layer:hover::before,.layer.act::before{opacity:1}
+.layer__n{font:850 34px/1 var(--sans);letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.3px color-mix(in srgb,var(--lc) 62%,transparent);position:relative}
+.layer__b{position:relative}
+.layer__b b{display:block;font-size:clamp(16px,2vw,21px);font-weight:800;letter-spacing:-.026em;margin-bottom:7px}
+.layer__b p{font-size:13px;color:var(--txt2);line-height:1.7}
+.layer__g{position:relative;font:700 10.5px/1 var(--mono);letter-spacing:.13em;color:var(--lc);
+  padding:9px 13px;border-radius:7px;border:1px solid color-mix(in srgb,var(--lc) 30%,transparent);
+  background:color-mix(in srgb,var(--lc) 9%,transparent);white-space:nowrap}
+@media(max-width:700px){.layer{grid-template-columns:44px 1fr;gap:14px}.layer__g{grid-column:1/-1;justify-self:start}}
+
+/* footer */
+.foot{padding:clamp(70px,9vw,120px) 0 60px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,transparent,rgba(92,232,198,.04))}
+.foot__grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,4vw,60px)}
+@media(max-width:760px){.foot__grid{grid-template-columns:1fr}}
+.reflist{display:flex;flex-direction:column;gap:16px}
+.reflist h6{font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--c1);margin-bottom:9px}
+.reflist a,.reflist p{font-size:12px;color:var(--txt3);text-decoration:none;line-height:1.85;
+  word-break:break-all;display:block;transition:.25s}
+.reflist a:hover{color:var(--c1)}
+.foot__bot{margin-top:clamp(40px,5vw,64px);padding-top:26px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--txt3)}
+
+.notice{font-size:12px;color:var(--txt3);line-height:1.8;padding:18px 20px;border-radius:12px;
+  border:1px dashed var(--line2);background:rgba(255,255,255,.02)}
+.notice b{color:var(--txt2);font-weight:700}
+/* end style */
+</style>
+</head>
+<body>
+
+<div class="bg-fx"></div><div class="noise"></div>
+<div class="prog" id="prog"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__name">홍요석 <span>Game System / Content Design</span></div>
+  <nav class="topbar__nav" id="tnav">
+    <a href="#brief">3분 브리핑</a>
+    <a href="#thesis">기획 관점</a>
+    <a href="#case01">01 격전 회랑</a>
+    <a href="#case02">02 원소 시스템</a>
+    <a href="#case03">03 전투 시스템</a>
+    <a href="#close">결론</a>
+  </nav>
+</header>
+
+<nav class="rail" id="rail" aria-label="섹션 이동"></nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero__vig"></div>
+
+  <div class="hero__in">
+    <div class="hero__stage" id="stage">
+
+      <div class="dotfield" id="dots" aria-hidden="true"></div>
+
+      <!-- ACT 1 -->
+      <div class="act" id="act1">
+        <p class="hero__line" style="margin-top:16px">
+          이 게임에는 <b><span id="cnt86">0</span>명</b>의 캐릭터가 있습니다.
+        </p>
+      </div>
+
+      <!-- ACT 2 -->
+      <div class="act" id="act2" hidden>
+        <div class="bignum" style="margin-top:8px"><span id="cnt8">86</span><small>명 ／ 실제로 기용되는 캐릭터</small></div>
+        <p class="hero__line" style="margin-top:10px">
+          한 시즌에 실제로 기용되는 건 <em>최소 8명, 최대 16명.</em><br>
+          나머지 <b>82~91%</b>는 인벤토리에 잠들어 있습니다.
+        </p>
+      </div>
+
+      <!-- ACT 3 -->
+      <div class="act" id="act3" hidden>
+        <h1 class="hero__title">
+          잠든 78명을
+          <span>다시 깨우는 기획.</span>
+        </h1>
+        <p class="hero__sub">
+          시스템을 분해하고 · 액션을 계량하고 · 그 위에 콘텐츠를 세웁니다.
+        </p>
+        <div class="hero__meta">
+          <span class="chip"><b>홍요석</b> · 게임 시스템/콘텐츠 기획</span>
+          <span class="chip">역기획서 <b>2</b>편</span>
+          <span class="chip">신규 콘텐츠 기획서 <b>1</b>편</span>
+          <span class="chip">원소 반응 시뮬레이터 <b>제작</b></span>
+        </div>
+        <div class="hero__cta">
+          <a href="#brief" class="btn btn--pri">3분 브리핑부터 보기 →</a>
+          <a href="#case01" class="btn">대표 기획안 바로가기</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="skip" id="skipBtn" type="button">오프닝 건너뛰기 ▸</button>
+  <div class="scrollcue" id="cue"><span>SCROLL</span><i></i></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     BRIEF — 면접관용 3분 요약
+     ══════════════════════════════════════════════════════════ -->
+<section class="sec" id="brief" data-nav="BRIEF" data-label="3분 브리핑">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">3-MINUTE BRIEF</span>
+      <h2 class="h-lg">시간이 3분뿐이라면,<br>이 페이지만 보셔도 됩니다.</h2>
+      <p class="lead">
+        세 편의 문서는 각각 다른 게임을 다루지만, 하나의 질문에서 출발했습니다.
+        <b style="color:var(--txt)">“유저가 투자한 것이 왜 이렇게 빨리 가치를 잃는가.”</b>
+        아래 세 장의 카드가 각 문서의 결론과, 그 문서가 증명하는 역량입니다.
+      </p>
+    </div>
+
+    <div class="grid g3">
+      <article class="card rv rv-d1" style="--acc:var(--hsr)">
+        <span class="card__tag">CASE 01 · 붕괴: 스타레일</span>
+        <h3 class="h-md" style="margin-bottom:14px">신규 콘텐츠<br><em style="font-style:normal;color:var(--hsr)">[격전 회랑]</em></h3>
+        <p class="small" style="color:var(--txt2);font-size:13.5px;margin-bottom:20px">
+          매출 하락과 캐릭터 사용처 부족을 시장·VOC 데이터로 구조화하고,
+          <b style="color:var(--txt)">구 캐릭터 전용 버프 + 사용 횟수 제한 + 명예 보상</b>이라는
+          세 개의 축으로 도전형 보스 릴레이 콘텐츠를 설계했습니다.
+        </p>
+        <div class="qbar qbar--2" style="margin-top:0">
+          <div><dt>문제</dt><dd>파워 인플레이션</dd></div>
+          <div><dt>해법</dt><dd>사용처 신설</dd></div>
+        </div>
+        <p class="small" style="margin-top:16px"><b style="color:var(--hsr)">증명하는 역량</b> · 시장 분석 → 문제 정의 → 콘텐츠 설계 → KPI 설정까지의 완결된 기획 사이클</p>
+      </article>
+
+      <article class="card rv rv-d2" style="--acc:var(--gi)">
+        <span class="card__tag">CASE 02 · 원신</span>
+        <h3 class="h-md" style="margin-bottom:14px">원소 시스템<br><em style="font-style:normal;color:var(--gi)">역기획 + 제8원소</em></h3>
+        <p class="small" style="color:var(--txt2);font-size:13.5px;margin-bottom:20px">
+          7×7 원소 반응표를 <b style="color:var(--txt)">4단계 서버 파이프라인과 변수·패킷 명세</b>로 재구성하고,
+          직접 만든 시뮬레이터로 검증했습니다. 그 위에 메타 고착을 푸는 창작 원소 ‘심연’을 제안합니다.
+        </p>
+        <div class="qbar qbar--2" style="margin-top:0">
+          <div><dt>분해</dt><dd>4단계 파이프라인</dd></div>
+          <div><dt>제안</dt><dd>제8원소 · 심연</dd></div>
+        </div>
+        <p class="small" style="margin-top:16px"><b style="color:var(--gi)">증명하는 역량</b> · 시스템을 변수 단위까지 분해하고, 기존 계산식을 건드리지 않는 확장안을 설계하는 능력</p>
+      </article>
+
+      <article class="card rv rv-d3" style="--acc:var(--ww)">
+        <span class="card__tag">CASE 03 · 명조</span>
+        <h3 class="h-md" style="margin-bottom:14px">액션 전투<br><em style="font-style:normal;color:var(--ww)">판정·리스크 설계</em></h3>
+        <p class="small" style="color:var(--txt2);font-size:13.5px;margin-bottom:20px">
+          회피·패링·경직·오토 타겟팅을 <b style="color:var(--txt)">판정 범위와 프레임 단위</b>로 해부하고,
+          “회피 = 낮은 리스크·낮은 보상 / 패링 = 높은 리스크·높은 보상”이라는 설계 의도를 증명했습니다.
+        </p>
+        <div class="qbar qbar--2" style="margin-top:0">
+          <div><dt>해부</dt><dd>판정·무적 프레임</dd></div>
+          <div><dt>결론</dt><dd>리스크-리워드</dd></div>
+        </div>
+        <p class="small" style="margin-top:16px"><b style="color:var(--ww)">증명하는 역량</b> · 손맛이라는 감각적 경험을 수치·판정·상태 기계로 번역하는 능력</p>
+      </article>
+    </div>
+
+    <div class="notice rv rv-d4" style="margin-top:28px">
+      <b>공통 전제.</b> 세 문서 모두 게임사 내부 데이터가 아닌 <b>유저 피드백(VOC)·공개 시장 자료(센서타워)·직접 플레이 경험</b>을 기반으로 작성되었습니다.
+      실제 구현 명세와 시스템 연동은 기획 범위에서 제외했으며, 실현 가능성과 방향성 중심으로 서술했습니다.
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     THESIS — 기획 관점
+     ══════════════════════════════════════════════════════════ -->
+<section class="sec" id="thesis" data-nav="THESIS" data-label="기획 관점">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">HOW I READ A GAME</span>
+      <h2 class="h-lg">저는 게임을 세 개의 층으로 봅니다.</h2>
+      <p class="lead">
+        콘텐츠는 시스템 위에 서고, 시스템은 데이터 위에 섭니다.
+        아래층을 모르고 위층만 만들면 “재미있을 것 같은 아이디어”에서 끝납니다.
+        그래서 세 편의 문서를 <b style="color:var(--txt)">아래층부터 순서대로</b> 썼습니다.
+      </p>
+    </div>
+
+    <div class="layers">
+      <button class="layer rv rv-d1" style="--lc:var(--gi)" data-jump="#case02">
+        <span class="layer__n">01</span>
+        <span class="layer__b">
+          <b>데이터층 — 변수와 판정으로 분해한다</b>
+          <p>원소 반응을 ‘표’가 아니라 부착 게이지·감쇠율·내부 쿨타임·패킷으로 다시 씁니다. 여기서 밸런스를 만질 손잡이가 무엇인지 알게 됩니다.</p>
+        </span>
+        <span class="layer__g">원신 역기획서 →</span>
+      </button>
+
+      <button class="layer rv rv-d2" style="--lc:var(--ww)" data-jump="#case03">
+        <span class="layer__n">02</span>
+        <span class="layer__b">
+          <b>시스템층 — 경험을 리스크로 계량한다</b>
+          <p>회피와 패링의 차이는 연출이 아니라 판정 우선순위·무적 프레임·실패 페널티의 차이입니다. 손맛은 설계된 수치의 결과물입니다.</p>
+        </span>
+        <span class="layer__g">명조 역기획서 →</span>
+      </button>
+
+      <button class="layer rv rv-d3" style="--lc:var(--hsr)" data-jump="#case01">
+        <span class="layer__n">03</span>
+        <span class="layer__b">
+          <b>콘텐츠층 — 시스템 위에 동기를 얹는다</b>
+          <p>구조를 알면 “무엇을 제한해야 다양성이 생기는가”가 보입니다. 격전 회랑은 캐릭터 사용 횟수를 제한해서 캐릭터 풀을 넓히는 콘텐츠입니다.</p>
+        </span>
+        <span class="layer__g">스타레일 기획서 →</span>
+      </button>
+    </div>
+
+    <div class="grid g3" style="margin-top:clamp(28px,3.4vw,44px)">
+      <div class="card card--flat rv rv-d1">
+        <span class="card__tag" style="--acc:var(--c2)">공통 진단</span>
+        <h4 class="h-sm" style="margin-bottom:10px">파워 인플레이션은 피할 수 없다</h4>
+        <p class="small">수집형 RPG에서 신규 캐릭터는 소비를 유도하기 위해 기존보다 강하게 출시됩니다. 문제는 발생 여부가 아니라 <b style="color:var(--txt2)">속도와 체감</b>입니다.</p>
+      </div>
+      <div class="card card--flat rv rv-d2">
+        <span class="card__tag" style="--acc:var(--c2)">공통 관찰</span>
+        <h4 class="h-sm" style="margin-bottom:10px">상향만으로는 풀리지 않는다</h4>
+        <p class="small">구 캐릭터를 올리면 신규 판매가 죽고, 두면 유저가 떠납니다. AS 자체가 족쇄가 되는 구조 — 세 문서가 공통으로 마주친 벽입니다.</p>
+      </div>
+      <div class="card card--flat rv rv-d3">
+        <span class="card__tag" style="--acc:var(--c2)">공통 해법</span>
+        <h4 class="h-sm" style="margin-bottom:10px">성능 대신 ‘사용처’를 만든다</h4>
+        <p class="small">수치를 올리는 대신 <b style="color:var(--txt2)">그 캐릭터가 필요한 상황</b>을 설계합니다. 사용 횟수 제한, 전용 버프, 내성 감소 디버프가 그 장치입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     INTERLUDE 1
+     ══════════════════════════════════════════════════════════ -->
+<section class="itl" style="--acc:var(--red);--glow:rgba(255,84,112,.14)">
+  <div class="itl__in">
+    <span class="itl__k rv">CASE 01 — 붕괴: 스타레일</span>
+    <h2 class="itl__big rv rv-d1">
+      대형 업데이트 3번 만에,<br>초기 매출은 <em>1/4</em>이 되었습니다.
+    </h2>
+    <p class="itl__p rv rv-d2">
+      캐릭터는 계속 나왔습니다. 오히려 더 강하게 나왔습니다.<br>
+      그런데 왜 지갑은 닫혔을까요. 이 질문에서 [격전 회랑]이 시작됩니다.
+    </p>
+    <div class="itl__hint rv rv-d3"><i class="pulse"></i> 스크롤하면 <b>실제 매출 추정치</b>가 그려집니다</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CASE 01 — 격전 회랑
+     ══════════════════════════════════════════════════════════ -->
+<section class="case" id="case01" style="--acc:var(--hsr)" data-nav="CASE 01" data-label="격전 회랑">
+  <div class="wrap">
+
+    <div class="case-hd">
+      <div class="case-hd__no">01</div>
+      <p class="case-hd__game rv">HONKAI: STAR RAIL · 4.0 VER · 신규 콘텐츠 기획서</p>
+      <h2 class="rv rv-d1">격전 회랑 <em>Boss Relay Challenge</em></h2>
+      <p class="lead rv rv-d2">
+        연속으로 등장하는 보스를 제한 턴 안에 공략하는 도전형 콘텐츠.
+        시즌마다 <b style="color:var(--txt)">사용 가능한 운명의 길과 캐릭터 사용 횟수를 제한</b>하고,
+        그 제약을 <b style="color:var(--txt)">구 캐릭터 전용 버프</b>로 보상합니다.
+        기록은 저장되어 이어서 도전할 수 있고, 상위 성과는 명예 보상으로 회수됩니다.
+      </p>
+      <div class="case-hd__role rv rv-d3">
+        <span class="role">시장·매출 분석</span>
+        <span class="role">VOC 기반 문제 정의</span>
+        <span class="role">콘텐츠 구조 설계</span>
+        <span class="role">난이도·보상 곡선</span>
+        <span class="role">벤치마크</span>
+        <span class="role">KPI 설정</span>
+      </div>
+
+      <dl class="qbar rv rv-d4">
+        <div><dt>PLATFORM</dt><dd>모바일 / PC / PS5</dd></div>
+        <div><dt>기준 버전</dt><dd>4.0 ver (서비스 약 3년)</dd></div>
+        <div><dt>핵심 BM</dt><dd>5성 캐릭터 가챠</dd></div>
+        <div><dt>분석 근거</dt><dd>센서타워 · 유저 VOC · 플레이</dd></div>
+      </dl>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 1. 시장 분석 ─────────────────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">1 · MARKET</span>
+      <h3 class="h-md" style="margin:18px 0 14px">먼저, 이 게임이 분석할 가치가 있는지부터 확인했습니다.</h3>
+      <p class="lead">
+        2025년 약 <b style="color:var(--txt)">6,200억 원</b>의 매출을 기록하며 서브컬처 수집형 RPG 시장에서
+        높은 점유율을 확보한 성공 사례입니다. 캐릭터 애착과 팬덤 기반 소비가 매출에 직접 영향을 주는 구조여서,
+        <b style="color:var(--txt)">같은 장르를 기획할 때 참고 가치가 큽니다.</b>
+      </p>
+    </div>
+
+    <div class="chartbox rv rv-d1" id="tsmBox">
+      <div class="chart-hd">
+        <div><h4>시장 규모 · TAM / SAM / SOM</h4><p>단위: 원 · 센서타워 기반 추정</p></div>
+      </div>
+      <div class="tsm">
+        <div class="tsm__row"><span class="tsm__k">TAM</span>
+          <div class="tsm__bar" data-w="100" style="background:linear-gradient(90deg,rgba(139,124,255,.34),rgba(139,124,255,.08))">
+            <b>약 118조 원</b><span>글로벌 모바일 시장 · 전체 스마트폰 게임 소비자 대상</span></div></div>
+        <div class="tsm__row"><span class="tsm__k">SAM</span>
+          <div class="tsm__bar" data-w="62" style="background:linear-gradient(90deg,rgba(125,211,252,.34),rgba(125,211,252,.08))">
+            <b>약 8조 원</b><span>서브컬처 기반 수집형 RPG 유효 시장</span></div></div>
+        <div class="tsm__row"><span class="tsm__k">SOM</span>
+          <div class="tsm__bar" data-w="26" style="background:linear-gradient(90deg,rgba(110,231,183,.44),rgba(110,231,183,.1))">
+            <b>6,200억 원</b><span>일본·미국·한국 중심 실제 매출 추정치</span></div></div>
+      </div>
+    </div>
+
+    <!-- ── 2. 매출 하락 ─────────────────────────────── -->
+    <div class="grid g2" style="margin-top:clamp(16px,2vw,22px);align-items:start">
+      <div class="chartbox rv" id="revBox">
+        <div class="chart-hd">
+          <div><h4>신규 버전 초기 매출 추정치</h4><p>대형 업데이트 3회 · 단위 USD</p></div>
+        </div>
+        <div class="bars" id="revBars">
+          <div class="bar" data-h="100" style="--bc:#6ee7b7"><div class="bar__v">$85.8M</div><div class="bar__wrap"><div class="bar__col"></div></div></div>
+          <div class="bar" data-h="59" style="--bc:#f3c65e"><div class="bar__v">$50.8M</div><div class="bar__wrap"><div class="bar__col"></div></div></div>
+          <div class="bar" data-h="24" style="--bc:#ff5470"><div class="bar__v">$20.9M</div><div class="bar__wrap"><div class="bar__col"></div></div></div>
+        </div>
+        <div class="barlabels">
+          <div>1차 대형 업데이트</div>
+          <div>2차<em>−40.8%</em></div>
+          <div>3차<em>−58.9%</em></div>
+        </div>
+        <p class="figcap">
+          핵심 캐릭터 업데이트 시점에 매출이 상승하는 패턴 자체는 유지되고 있습니다.
+          그러나 <b style="color:var(--txt2)">신규 버전 출시임에도 이전 버전 대비 낮은 매출</b>이 나타났고, 기대했던 반등에는 실패했습니다.
+        </p>
+      </div>
+
+      <div class="card rv rv-d2" style="height:100%">
+        <span class="card__tag">이 그래프에서 읽은 것</span>
+        <h4 class="h-sm" style="margin-bottom:16px">“신규 캐릭터만으로는 더 이상 안 된다”</h4>
+        <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+          서비스 기간이 길어지면서 유저의 콘텐츠 소비 패턴이 변했거나,
+          <b style="color:var(--txt)">신규 캐릭터 중심의 소비 구조만으로는 기존 유저의 지속적인 참여를 유지하기 어려워지고 있다</b>는
+          가능성을 보여줍니다.
+        </p>
+        <div style="height:1px;background:var(--line);margin:22px 0"></div>
+        <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+          그래서 저는 매출을 <b style="color:var(--hsr)">‘신규 캐릭터를 더 강하게’</b>로 회복하는 대신,
+          <b style="color:var(--hsr)">‘이미 보유한 캐릭터를 다시 쓰게 만드는 것’</b>으로 접근했습니다.
+          전자는 인플레이션을 가속하고, 후자는 이미 지불한 투자의 가치를 복원합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 3. 문제 정의 : 인플레이션 루프 ───────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">2 · PROBLEM</span>
+      <h3 class="h-md" style="margin:18px 0 14px">문제는 캐릭터가 강해지는 게 아니라, 루프가 돈다는 것입니다.</h3>
+      <p class="lead">
+        파워 인플레이션은 수집형 RPG라면 겪을 수밖에 없는 문제입니다. 다만 붕괴: 스타레일은
+        <b style="color:var(--txt)">버전당 적게는 10%, 많게는 20% 가까이 성능이 상승</b>하며
+        유저 VOC에서도 불만족 평가가 주를 이루고 있습니다.
+      </p>
+    </div>
+
+    <div class="grid g2" style="align-items:center">
+      <div class="loop rv-s" id="loop">
+        <svg viewBox="0 0 100 86" fill="none" aria-hidden="true">
+          <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 z" fill="rgba(255,84,112,.55)"/></marker></defs>
+          <path d="M68 13 A40 36 0 0 1 87 40" stroke="rgba(255,84,112,.4)" stroke-width=".9" marker-end="url(#ah)"/>
+          <path d="M87 50 A40 36 0 0 1 68 74" stroke="rgba(255,84,112,.4)" stroke-width=".9" marker-end="url(#ah)"/>
+          <path d="M32 74 A40 36 0 0 1 13 50" stroke="rgba(255,84,112,.4)" stroke-width=".9" marker-end="url(#ah)"/>
+          <path d="M13 40 A40 36 0 0 1 32 13" stroke="rgba(255,84,112,.4)" stroke-width=".9" marker-end="url(#ah)"/>
+        </svg>
+        <div class="loop__c"><b>POWER INFLATION</b><span>LOOP</span></div>
+        <div class="loop__n" data-pos="t"><b>신규 캐릭터 출시</b><p>소비를 유도하기 위해 기존 캐릭터보다 높은 성능으로 출시</p></div>
+        <div class="loop__n" data-pos="r"><b>콘텐츠 난이도 상승</b><p>신규 캐릭터 성능에 맞춰 몬스터·콘텐츠 난이도가 점진적으로 상승</p></div>
+        <div class="loop__n" data-pos="b"><b>기존 캐릭터 사용 감소</b><p>상승한 난이도로는 기존 캐릭터로 클리어가 어려워짐</p></div>
+        <div class="loop__n" data-pos="l"><b>투자 캐릭터 가치 하락</b><p>육성한 캐릭터의 활용도가 감소하고 투자 가치가 낮아짐</p></div>
+      </div>
+
+      <div class="rv rv-d2">
+        <div class="mini" style="grid-template-columns:1fr;gap:12px">
+          <div class="mn" style="--mc:var(--red)">
+            <b>① 캐릭터 파워 인플레이션</b>
+            <ul><li>신규 캐릭터 중심 메타 형성</li><li>기존 캐릭터의 활용도 감소</li><li>파티 구성 다양성 감소</li></ul>
+          </div>
+          <div class="mn" style="--mc:var(--c2)">
+            <b>② 애정 캐릭터 가치 하락</b>
+            <ul><li>투자 대비 활용도 감소</li><li>캐릭터 애착 기반 플레이 약화</li>
+              <li>애정이 주요 BM인 구조에서 박탈감 → 이탈로 연결</li></ul>
+          </div>
+          <div class="mn" style="--mc:var(--c3)">
+            <b>③ 캐릭터 사용처 부족</b>
+            <ul><li>엔드 콘텐츠가 주기적으로 반복될 뿐, 캐릭터 폭을 넓히지 않음</li>
+              <li>업데이트가 진행될수록 미사용 비율은 계속 상승</li></ul>
+          </div>
+        </div>
+        <div class="notice" style="margin-top:14px">
+          <b>귀결.</b> 유저 투자 가치 하락 → 과금 동기 감소 → 유저 이탈.
+          <span style="display:block;margin-top:8px;font-size:11.5px">※ 스토리 완성도 관련 이슈는 본 문서의 범위에서 제외했습니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. 86 → 8 ────────────────────────────────── -->
+    <div class="chartbox rv" style="margin-top:clamp(20px,2.6vw,30px)" id="cgBox">
+      <div class="chart-hd">
+        <div><h4>4.0 ver 기준 · 보유 캐릭터 대비 실사용 캐릭터</h4>
+          <p>엔드 콘텐츠 기준 한 시즌 기용 인원 최소 8명 ~ 최대 16명</p></div>
+        <div class="legend">
+          <span><i style="background:linear-gradient(150deg,#2b7fff,#7dd3fc)"></i>딜러 56명</span>
+          <span><i style="background:linear-gradient(150deg,#f3c65e,#ff8a5c)"></i>서포터 27명</span>
+          <span><i style="background:linear-gradient(150deg,#7c6cff,#a78bfa)"></i>기타 3명</span>
+          <span><i style="background:linear-gradient(150deg,#5ce8c6,#f3c65e)"></i>실제 기용 8명</span>
+        </div>
+      </div>
+      <div class="chargrid" id="cgGrid"></div>
+      <div class="cg-stat">
+        <div><b style="color:var(--txt3)">86</b><span>4.0 ver 총 캐릭터 수</span></div>
+        <div><b style="color:var(--c1)">8<span style="font-size:.5em;color:var(--txt3)"> ~ 16</span></b><span>실제 기용 캐릭터</span></div>
+        <div><b style="color:var(--red)" data-count="91" data-suffix="%">0%</b><span>미사용 비율 (82~91%)</span></div>
+      </div>
+      <p class="figcap">앞으로 업데이트가 진행될수록 이 수치는 계속 올라갑니다. 캐릭터를 더 파는 것이 아니라, <b style="color:var(--txt2)">이미 판 캐릭터를 쓰게 만드는 일</b>이 필요한 지점입니다.
+        <span style="display:block;margin-top:6px;font-size:11px">※ 원문서 기재 기준 딜러 56명 · 서포터 27명(합 83명), 총 86명 기준으로 도식화했습니다.</span></p>
+    </div>
+
+    <!-- ── 5. AS 딜레마 ─────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(48px,6vw,80px)">
+      <span class="eyebrow">3 · DILEMMA</span>
+      <h3 class="h-md" style="margin:18px 0 14px">그럼 구 캐릭터를 상향하면 되지 않나요?</h3>
+      <p class="lead">
+        구 캐릭터를 보완하더라도 신규 캐릭터의 판매와 가치를 유지해야 하므로 성능을 일정 수준 이상 끌어올리기 어렵습니다.
+        결국 구 캐릭터는 <b style="color:var(--txt)">‘쓰기 애매한 상태’</b>에 머무르고,
+        AS 자체가 하나의 족쇄로 작용합니다. 선택지는 세 가지뿐이었습니다.
+      </p>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="tabs" id="asTabs">
+        <button class="tab act" data-as="0">Case 01 · 격차 유지</button>
+        <button class="tab" data-as="1">Case 02 · 사용처 확대</button>
+        <button class="tab" data-as="2">Case 03 · 재화 보상</button>
+      </div>
+      <div class="grid g2" style="align-items:stretch">
+        <div class="card" style="min-height:230px">
+          <div class="tabpane act" data-asp="0">
+            <span class="card__tag" style="--acc:var(--red)">선택하지 않음</span>
+            <h4 class="h-sm" style="margin-bottom:12px">AS 캐릭터와 신규 캐릭터의 격차를 유지한다</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2)">신규 판매는 지켜집니다. 그러나 인플레이션에 대한 유저 불만이 그대로 남고, 박탈감을 느낀 유저가 이탈합니다. 매출 방어는 되지만 <b style="color:var(--txt)">모수 자체가 줄어듭니다.</b></p>
+          </div>
+          <div class="tabpane" data-asp="1">
+            <span class="card__tag" style="--acc:var(--hsr)">채택</span>
+            <h4 class="h-sm" style="margin-bottom:12px">캐릭터의 사용처를 확대한다 (사용처 제작)</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2)">성능 수치를 건드리지 않고 <b style="color:var(--txt)">‘그 캐릭터가 필요한 상황’</b>을 새로 만듭니다. 신규 캐릭터의 가치를 훼손하지 않으면서 구 캐릭터의 투자 가치를 회복시킬 수 있는 유일한 해법이라고 판단했습니다.</p>
+          </div>
+          <div class="tabpane" data-asp="2">
+            <span class="card__tag" style="--acc:var(--c2)">부분 채택</span>
+            <h4 class="h-sm" style="margin-bottom:12px">재화 보상을 통해 만족도를 보완한다</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2)">불만을 일시적으로 덮을 수는 있지만 캐릭터 활용 경험 자체는 돌아오지 않습니다. 격전 회랑에서는 <b style="color:var(--txt)">기본 보상 구간</b>으로만 흡수해, 신규·일반 유저의 저점을 보장하는 역할에 한정했습니다.</p>
+          </div>
+        </div>
+
+        <div class="card" style="--acc:var(--red);background:linear-gradient(160deg,rgba(255,84,112,.08),rgba(255,255,255,.02))">
+          <span class="card__tag">AS DILEMMA</span>
+          <h4 class="h-sm" style="margin-bottom:18px">상향해도, 안 해도 손해인 구조</h4>
+          <div class="grid" style="gap:12px">
+            <div style="padding:15px 17px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)">
+              <b style="font-size:13px;color:var(--txt)">기존 캐릭터 강화</b>
+              <p class="small" style="margin-top:6px">기존 캐릭터로 대체가 가능해져 신규 캐릭터를 뽑지 않음 → <span style="color:var(--red);font-weight:700">매출 하락</span></p>
+            </div>
+            <div style="padding:15px 17px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)">
+              <b style="font-size:13px;color:var(--txt)">신규 캐릭터 출시</b>
+              <p class="small" style="margin-top:6px">인플레이션 불만으로 박탈감을 느낀 유저 → <span style="color:var(--red);font-weight:700">유저 이탈</span></p>
+            </div>
+            <div style="padding:15px 17px;border-radius:11px;background:rgba(110,231,183,.09);border:1px solid rgba(110,231,183,.3)">
+              <b style="font-size:13px;color:var(--hsr)">사용처 제작</b>
+              <p class="small" style="margin-top:6px;color:var(--txt2)">성능은 그대로 두고 <b style="color:var(--txt)">사용 횟수 제한 + 전용 버프</b>로 구 캐릭터를 필요하게 만든다 → 양쪽 다 지킨다</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 6. 기획 목표 ─────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(48px,6vw,80px)">
+      <span class="eyebrow">4 · GOAL</span>
+      <h3 class="h-md" style="margin:18px 0 14px">그래서 콘텐츠의 목표를 세 가지로 고정했습니다.</h3>
+      <p class="lead">
+        서비스 기간이 길어진 만큼 캐릭터를 다수 보유한 <b style="color:var(--txt)">올드 유저를 위한 전용 콘텐츠</b>로 기존 캐릭터의 가치를 재조명하고,
+        동시에 <b style="color:var(--txt)">뉴비 유저의 상대적 박탈감을 최소화</b>할 최소 달성 보상을 함께 설계했습니다.
+      </p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card rv rv-d1"><span class="card__tag">GOAL 01</span>
+        <h4 class="h-sm" style="margin-bottom:12px">캐릭터 활용 다양성 확대</h4>
+        <p class="small" style="font-size:13px">다양한 캐릭터 조합 활용 · 구 캐릭터 활용 기회 제공</p></div>
+      <div class="card rv rv-d2"><span class="card__tag">GOAL 02</span>
+        <h4 class="h-sm" style="margin-bottom:12px">캐릭터 애착 기반 플레이 강화</h4>
+        <p class="small" style="font-size:13px">애정 캐릭터 활용 기회 확대 · 캐릭터 육성 가치 유지</p></div>
+      <div class="card rv rv-d3"><span class="card__tag">GOAL 03</span>
+        <h4 class="h-sm" style="margin-bottom:12px">플레이타임 및 리텐션 증가</h4>
+        <p class="small" style="font-size:13px">지속적인 플레이 목표 제공 · 다양한 반복 전투 경험</p></div>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 7. 콘텐츠 제안 ───────────────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">5 · SOLUTION</span>
+      <h3 class="h-lg" style="margin:18px 0 14px">격전 회랑 — 다섯 개의 핵심 규칙</h3>
+      <p class="lead">
+        플레이어는 보유한 캐릭터로 파티를 구성하고, 시즌마다 제공되는 버프와 조합을 통해 점점 강해지는 보스를 공략합니다.
+        전투 기록은 저장되어 이어서 플레이할 수 있고, 재도전이 가능합니다.
+        <b style="color:var(--txt)">각 규칙을 눌러 어떤 문제를 해결하는지 확인해 보세요.</b>
+      </p>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="tabs" id="ruleTabs">
+        <button class="tab act" data-rule="0">보스 릴레이 구조</button>
+        <button class="tab" data-rule="1">캐릭터 활용 제한</button>
+        <button class="tab" data-rule="2">시즌 버프 시스템</button>
+        <button class="tab" data-rule="3">진행 기록 저장</button>
+        <button class="tab" data-rule="4">대여 및 체험 캐릭터</button>
+      </div>
+
+      <div class="grid g2" style="align-items:stretch">
+        <div class="card" style="min-height:250px">
+          <div class="tabpane act" data-rulep="0">
+            <span class="card__tag">RULE 01</span>
+            <h4 class="h-md" style="margin-bottom:14px">보스 릴레이 구조</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+              정해진 턴 내에 여러 보스를 연속으로 공략하고, 진행할수록 보스 난이도가 상승합니다.
+              시간 내 모든 적 처치가 아니라 <b style="color:var(--txt)">제한 턴 내 높은 점수 달성</b>이 목표입니다.
+            </p>
+            <div class="pkt" style="margin-top:18px">
+              <span>1Phase Boss1·2</span><span>2Phase Boss1·2</span><span>3Phase Boss1·2</span><span>4Phase Boss1·2</span>
+            </div>
+          </div>
+          <div class="tabpane" data-rulep="1">
+            <span class="card__tag">RULE 02</span>
+            <h4 class="h-md" style="margin-bottom:14px">캐릭터 활용 제한</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+              시즌마다 사용할 수 있는 <b style="color:var(--txt)">운명의 길을 제한</b>하고, 캐릭터별 사용 횟수를 제한합니다.
+              딜러:서포터 보유 비율이 약 2:1이므로 <b style="color:var(--txt)">딜러 1회 / 서포터 2회</b>로 차등을 두어
+              파티 수만큼의 캐릭터 폭을 강제로 넓힙니다.
+            </p>
+            <div class="pkt" style="margin-top:18px">
+              <span>ex) 수렵 · 기억 · 환락 캐릭터만 사용 가능</span>
+            </div>
+          </div>
+          <div class="tabpane" data-rulep="2">
+            <span class="card__tag">RULE 03</span>
+            <h4 class="h-md" style="margin-bottom:14px">시즌 버프 시스템</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+              시즌마다 특정 속성·역할군, 그리고 <b style="color:var(--txt)">쓰이지 않던 캐릭터의 전용 버프</b>를 제공합니다.
+              운명의 길 전용 버프 또는 속성 버프로 범용적인 선택지를 함께 열어 두어,
+              구 캐릭터가 성능 상향 없이도 그 시즌의 정답이 될 수 있게 만듭니다.
+            </p>
+          </div>
+          <div class="tabpane" data-rulep="3">
+            <span class="card__tag">RULE 04</span>
+            <h4 class="h-md" style="margin-bottom:14px">진행 기록 저장</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+              전투 결과와 진행 상태를 저장해 이후 이어서 플레이할 수 있습니다.
+              한 번에 클리어하지 못해도 <b style="color:var(--txt)">6주 동안 조합을 바꿔가며 기록을 갱신</b>하는 구조라,
+              단발성 소비가 아니라 시즌 전체를 관통하는 목표가 됩니다.
+            </p>
+          </div>
+          <div class="tabpane" data-rulep="4">
+            <span class="card__tag">RULE 05</span>
+            <h4 class="h-md" style="margin-bottom:14px">대여 및 체험 캐릭터</h4>
+            <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+              대여를 통해 유저 간 친목을 형성하고, 체험 캐릭터로 신규 유저의 저점을 보장합니다(최대 3회).
+              뉴비에게는 <b style="color:var(--txt)">다양한 캐릭터를 미리 써 보는 기회</b>가 되고,
+              올드 유저에게는 자신의 육성 캐릭터가 남에게 쓰이는 과시 창구가 됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(160deg,rgba(110,231,183,.09),rgba(255,255,255,.02))">
+          <span class="card__tag">이 규칙이 푸는 문제</span>
+          <div id="rulePin" class="grid" style="gap:14px;margin-top:4px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 8. 플레이 플로우 ─────────────────────────── -->
+    <h4 class="h-sm rv" style="margin:clamp(38px,4.6vw,58px) 0 20px;color:var(--txt2)">콘텐츠 기본 구조 · 플레이 플로우</h4>
+    <div class="steps rv rv-d1">
+      <div class="step"><div class="step__n">STEP 01</div>
+        <div class="step__t">선택 단계<span>파티 적용 버프 선택</span></div>
+        <div class="step__b">플레이 시작 전, 진행에 영향을 주는 버프를 선택해 유저의 전략 방향을 결정하는 요소</div></div>
+      <div class="step"><div class="step__n">STEP 02</div>
+        <div class="step__t">편성 단계<span>캐릭터 편성</span></div>
+        <div class="step__b">보유한 캐릭터 중 전투에 참여할 파티를 구성. 캐릭터 조합과 역할 분배를 통해 전투 전략이 수립되도록 설계</div></div>
+      <div class="step"><div class="step__n">STEP 03 - 1</div>
+        <div class="step__t">전투 단계<span>게임 플레이</span></div>
+        <div class="step__b">편성된 캐릭터를 기반으로 보스를 공략하는 실제 플레이 단계</div></div>
+      <div class="step"><div class="step__n">STEP 04</div>
+        <div class="step__t">저장 단계<span>플레이 기록 저장</span></div>
+        <div class="step__b">전투 결과 및 진행 상태를 저장하는 단계로, 이후 이어하기 및 성과 기록에 활용</div></div>
+      <div class="step step--br"><div class="step__n">STEP 03 - 2</div>
+        <div class="step__t">전투 단계<span>저장 기록이 있다면 이어서 전투</span></div>
+        <div class="step__b">이전 진행 상태를 가져와서 이어서 플레이할 수 있는 단계</div></div>
+    </div>
+
+    <!-- ── 9. 난이도 & 보상 ─────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">6 · CURVE</span>
+      <h3 class="h-md" style="margin:18px 0 14px">난이도 곡선은 “누구를 어디까지 보낼 것인가”의 설계입니다.</h3>
+      <p class="lead">
+        한 콘텐츠 안에 다섯 종류의 유저를 동시에 수용해야 했습니다.
+        <b style="color:var(--txt)">아래 구간을 눌러 보세요.</b> 각 유저층이 도달할 구간과 그 구간의 설계 의도가 곡선 위에 표시됩니다.
+      </p>
+    </div>
+
+    <div class="diff rv rv-d1">
+      <div class="diff__plot">
+        <svg class="diff__svg" id="diffSvg" viewBox="0 0 620 300" role="img" aria-label="플레이 체감 난이도 곡선">
+          <defs>
+            <linearGradient id="dg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6ee7b7"/><stop offset="30%" stop-color="#f3c65e"/>
+              <stop offset="62%" stop-color="#ff8a5c"/><stop offset="85%" stop-color="#ff5470"/>
+              <stop offset="100%" stop-color="#7c1d2c"/>
+            </linearGradient>
+            <linearGradient id="dgf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,138,92,.34)"/><stop offset="100%" stop-color="rgba(255,138,92,0)"/>
+            </linearGradient>
+          </defs>
+          <!-- grid -->
+          <g class="grid-l">
+            <line x1="46" y1="248" x2="600" y2="248"/><line x1="46" y1="196" x2="600" y2="196"/>
+            <line x1="46" y1="144" x2="600" y2="144"/><line x1="46" y1="92" x2="600" y2="92"/>
+            <line x1="46" y1="40" x2="600" y2="40"/>
+          </g>
+          <line x1="46" y1="20" x2="46" y2="248" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+          <text class="axis-t" x="46" y="12" fill="#98a4bb">↑ 플레이 체감 난이도</text>
+          <!-- highlight bands -->
+          <rect class="band" data-band="0" x="46" y="20" width="140" height="228" fill="rgba(110,231,183,.13)"/>
+          <rect class="band" data-band="1" x="186" y="20" width="139" height="228" fill="rgba(243,198,94,.13)"/>
+          <rect class="band" data-band="2" x="325" y="20" width="138" height="228" fill="rgba(255,138,92,.13)"/>
+          <rect class="band" data-band="3" x="463" y="20" width="90" height="228" fill="rgba(255,84,112,.13)"/>
+          <rect class="band" data-band="4" x="553" y="20" width="47" height="228" fill="rgba(255,255,255,.09)"/>
+          <!-- area + curve -->
+          <path id="diffArea" d="M46 248 L116 244 L186 236 L256 214 L325 196 L395 120 L463 96 L518 74 L553 44 L600 30 L600 248 Z" fill="url(#dgf)" opacity="0"/>
+          <path id="diffLine" d="M46 248 L116 244 L186 236 L256 214 L325 196 L395 120 L463 96 L518 74 L553 44 L600 30"
+                stroke="url(#dg)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- segment overlays -->
+          <path class="seg" data-seg="0" d="M46 248 L116 244 L186 236" stroke="#6ee7b7" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="seg" data-seg="1" d="M186 236 L256 214 L325 196" stroke="#f3c65e" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="seg" data-seg="2" d="M325 196 L395 120 L463 96" stroke="#ff8a5c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="seg" data-seg="3" d="M463 96 L518 74 L553 44" stroke="#ff5470" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="seg" data-seg="4" d="M553 44 L600 30" stroke="#9aa6bd" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <!-- x labels -->
+          <g class="axis-t" text-anchor="middle">
+            <text x="86" y="272">1P B1</text><text x="156" y="272">1P B2</text><text x="226" y="272">2P B1</text>
+            <text x="296" y="272">2P B2</text><text x="366" y="272">3P B1</text><text x="436" y="272">3P B2</text>
+            <text x="506" y="272">4P B1</text><text x="576" y="272">4P B2</text>
+          </g>
+          <text class="axis-t" x="46" y="294" fill="#5d6880">← 콘텐츠 진행 (Phase / Boss)</text>
+        </svg>
+      </div>
+
+      <div class="seglist" id="segList">
+        <button class="seg-btn act" data-s="0" style="--sc:#6ee7b7"><i></i>
+          <span><b>신규 유저 예상 구간</b><p>콘텐츠 초반부 구간으로 캐릭터 체험 및 대여 시스템을 활용하여 신규 유저도 기본 보상을 획득할 수 있도록 설계되었습니다.</p></span></button>
+        <button class="seg-btn" data-s="1" style="--sc:#f3c65e"><i></i>
+          <span><b>올드 · 소과금 유저 예상 구간</b><p>일정 수준 이상의 캐릭터 육성과 다양한 파티 구성 수가 요구되는 구간입니다. 대부분의 일반 유저가 도달할 수 있는 콘텐츠 핵심 구간입니다.</p></span></button>
+        <button class="seg-btn" data-s="2" style="--sc:#ff8a5c"><i></i>
+          <span><b>중과금 돌파 유저 예상 구간</b><p>핵심 캐릭터 돌파 혹은 다양한 파티 구성 수가 요구되는 도전 구간입니다. 캐릭터 조합과 플레이 숙련도에 따라 클리어 여부가 결정됩니다.</p></span></button>
+        <button class="seg-btn" data-s="3" style="--sc:#ff5470"><i></i>
+          <span><b>핵과금 유저 예상 구간</b><p>콘텐츠 최상위 난이도 구간으로, 높은 캐릭터 돌파·육성·운영 능력이 요구됩니다. 최상위 유저를 위한 경쟁 및 도전 요소를 제공하는 구간입니다.</p></span></button>
+        <button class="seg-btn" data-s="4" style="--sc:#9aa6bd"><i></i>
+          <span><b>클리어 불가 구간</b><p>현재 버전 기준으로는 클리어가 어려운 난이도로 설정된 구간입니다. 향후 캐릭터 성장과 전략 연구를 통해 도전할 수 있는 장기 목표 역할입니다.</p></span></button>
+      </div>
+    </div>
+
+    <div class="rewards rv rv-d2">
+      <div class="rw" style="--rc:#6ee7b7"><b>기본 보상 구간</b>
+        <p>콘텐츠 참여만으로도 획득 가능한 구간입니다. 주요 성장 재화 및 뽑기 재화를 제공하며 신규 및 일반 유저도 충분한 보상을 받을 수 있습니다.</p></div>
+      <div class="rw" style="--rc:#f3c65e"><b>치장 보상 구간</b>
+        <p>일정 수준으로 클리어할 경우 획득할 수 있는 보상 구간입니다. 캐릭터 치장 아이템 및 프로필 장식 요소 등 플레이 성과를 보여줄 수 있는 보상을 제공합니다.</p></div>
+      <div class="rw" style="--rc:#ff5470"><b>명예 보상 구간</b>
+        <p>최상위 난이도를 달성한 유저에게 제공되는 보상입니다. 칭호 및 기록 기반 보상을 통해 유저의 성과를 보여줄 수 있도록 설계되었습니다.</p></div>
+    </div>
+
+    <div class="card rv rv-d3" style="margin-top:18px;--acc:var(--c2)">
+      <span class="card__tag">설계 의도</span>
+      <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+        보상의 무게 중심을 <b style="color:var(--c2)">재화가 아닌 명예</b>에 두었습니다.
+        재화 보상을 최상위 구간에 걸면 과금 격차가 곧 성장 격차가 되어 하위 유저가 이탈합니다.
+        반대로 <b style="color:var(--txt)">성장 재화는 낮은 달성 목표에, 칭호·치장·리더보드 기록은 높은 목표에</b> 배치하면
+        뉴비의 박탈감을 줄이면서도 최상위 유저에게는 끝나지 않는 경쟁 목표를 줄 수 있습니다.
+        게다가 명예 보상은 <b style="color:var(--txt)">제작 비용이 낮고 시즌마다 재생산이 가능</b>합니다.
+      </p>
+    </div>
+
+    <!-- ── 10. 랭킹 & 편성 ──────────────────────────── -->
+    <div class="grid g2 rv" style="margin-top:clamp(20px,2.6vw,30px)">
+      <div class="card card--flat"><span class="card__tag">랭킹 리더보드</span>
+        <h4 class="h-sm" style="margin-bottom:10px">기록을 남과 비교할 수 있게 만든다</h4>
+        <p class="small" style="font-size:13px">상위 100명의 기록을 노출하고 상위 %에 따라 보상을 제공합니다. 친구 목록 기반 개인 랭킹 보드로 친구들과 기록을 공유할 수 있습니다.</p></div>
+      <div class="card card--flat"><span class="card__tag">전투 방식</span>
+        <h4 class="h-sm" style="margin-bottom:10px">클리어가 아니라 점수를 겨룬다</h4>
+        <p class="small" style="font-size:13px">정해진 턴 내에서 계속 등장하는 보스를 잡고 높은 점수를 획득합니다. 기존 저장 기록이 있다면 해당 기록부터 시작합니다.</p></div>
+    </div>
+
+    <!-- ── 11. 비교표 ───────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">7 · DIFFERENTIATION</span>
+      <h3 class="h-md" style="margin:18px 0 14px">기존 엔드 콘텐츠와 무엇이 다른가</h3>
+    </div>
+
+    <div class="tblwrap rv rv-d1">
+      <table class="cmp" id="cmpTbl">
+        <thead><tr><th></th><th>기존 콘텐츠</th><th>격전 회랑</th></tr></thead>
+        <tbody>
+          <tr><th>캐릭터 사용 수</th><td>4인 파티 최대 8명</td><td>4인 파티 제한 없음 (동일 캐릭터 최대 1~2회)</td></tr>
+          <tr><th>대여 · 체험 캐릭터</th><td>X</td><td>O (최대 3회)</td></tr>
+          <tr><th>플레이 마감 기한</th><td>2주</td><td>6주</td></tr>
+          <tr><th>보상 조건</th><td>시간 내 모든 적 처치</td><td>제한 턴 내 높은 점수 달성</td></tr>
+          <tr><th>보상 구조</th><td>콘텐츠마다 정해진 고정 보상</td><td>콘텐츠 재화를 모으고 필요한 보상 교환</td></tr>
+          <tr><th>리텐션 요소</th><td>보상 획득을 위한 1회성 주기 콘텐츠</td><td>더 높은 보상과 명예를 위한 플레이 동기 부여 및 성장 재화 수급 콘텐츠</td></tr>
+          <tr><th>유저 체감</th><td>신규 캐릭터 접대로 구 캐릭터 사용 불가</td><td>구 캐릭터에 대한 버프 설계, 다양한 캐릭터 사용 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── 12. SWOT ─────────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">8 · SWOT</span>
+      <h3 class="h-md" style="margin:18px 0 14px">SWOT 관점의 구조 설계</h3>
+      <p class="lead">
+        [격전 회랑]은 올드 유저를 위한 장기 도전 콘텐츠이자,
+        뉴비 유저에게는 캐릭터 대여를 통해 다른 유저들과 자연스럽게 소통하며 게임에 적응해 나갈 수 있는 콘텐츠입니다.
+      </p>
+    </div>
+
+    <div class="swot">
+      <div class="sw rv rv-d1" style="--wc:#6ee7b7"><span class="sw__k">S</span><h5>STRENGTH · 강점 키워드</h5>
+        <ul><li>캐릭터 중심의 강력한 IP와 팬덤</li><li>접근성 높은 전투 시스템</li></ul></div>
+      <div class="sw rv rv-d2" style="--wc:#ff5470"><span class="sw__k">W</span><h5>WEAKNESS · 약점 키워드</h5>
+        <ul><li>캐릭터 풀에 대한 초기 진입 장벽</li><li>제한적인 엔드 콘텐츠 구조</li></ul></div>
+      <div class="sw rv rv-d3" style="--wc:#7dd3fc"><span class="sw__k">O</span><h5>OPPORTUNITY · 기회 키워드</h5>
+        <ul><li>커뮤니티 중심 콘텐츠 소비</li><li>라이브 서비스 확장성</li></ul></div>
+      <div class="sw rv rv-d4" style="--wc:#f3c65e"><span class="sw__k">T</span><h5>THREAT · 위협 키워드</h5>
+        <ul><li>유저 피로도</li><li>하위 유저 이탈 가능성</li></ul></div>
+    </div>
+
+    <!-- ── 13. 벤치마크 ─────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">9 · BENCHMARK</span>
+      <h3 class="h-md" style="margin:18px 0 14px">이미 검증된 두 콘텐츠에서 무엇을 가져오고, 무엇을 바꿨는가</h3>
+    </div>
+
+    <div class="bench">
+      <article class="card rv rv-d1">
+        <div><span class="bench__g">BENCHMARK 01</span>
+          <h4 class="bench__t" style="margin-top:8px">명조 — 특이점 확장</h4></div>
+        <dl class="bench">
+          <dt>장르</dt><dd>오픈월드 액션 RPG</dd>
+          <dt>구조</dt><dd>3인 파티로 보스에 도전하는 콘텐츠</dd>
+          <dt>요약</dt><dd>캐릭터·버프 조합으로 보스를 잡는 도전 콘텐츠. 사용 횟수를 통해 캐릭터 사용을 제한</dd>
+        </dl>
+        <div class="bench__apply"><strong style="color:var(--c1)">적용 포인트</strong>
+          <ul><li>낮은 달성 목표에 주요 보상 설계</li><li>적은 제작 비용과 지속 가능한 콘텐츠 설계</li><li>사용 횟수 제한으로 파티 다양성 형성</li></ul></div>
+        <div class="bench__apply bench__apply--chg"><strong style="color:var(--c2)">변경 포인트</strong>
+          <ul><li>공용 버프보다는 구 캐릭터의 강력한 전용 버프 추가</li><li>캐릭터 대여 및 체험 캐릭터로 저점 확보</li></ul></div>
+      </article>
+
+      <article class="card rv rv-d2">
+        <div><span class="bench__g">BENCHMARK 02</span>
+          <h4 class="bench__t" style="margin-top:8px">쿠키런 킹덤 — 릴레이 보스 대격전</h4></div>
+        <dl class="bench">
+          <dt>장르</dt><dd>소셜 RPG</dd>
+          <dt>구조</dt><dd>5인 파티로 진행하는 고난이도 도전 콘텐츠</dd>
+          <dt>요약</dt><dd>특정 캐릭터·버프 조합으로 보스를 잡는 도전 콘텐츠. 배틀 포인트로 강력한 캐릭터 사용을 제한</dd>
+        </dl>
+        <div class="bench__apply"><strong style="color:var(--c1)">적용 포인트</strong>
+          <ul><li>보상의 무게를 명예에 집중</li><li>높은 버프 설정으로 신규·구 캐릭터 간 인플레 완화</li><li>커뮤니티 소비가 가능한 구조</li></ul></div>
+        <div class="bench__apply bench__apply--chg"><strong style="color:var(--c2)">변경 포인트</strong>
+          <ul><li>지속적인 보스 등장과 턴 단위의 제한 시간</li><li>포인트 사용 제한이 아닌 횟수 제한 + 전용 버프 제공</li></ul></div>
+      </article>
+    </div>
+
+    <!-- ── 14. 기대효과 & KPI ───────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">10 · IMPACT</span>
+      <h3 class="h-md" style="margin:18px 0 14px">기대 효과와, 그것을 어떻게 확인할 것인가</h3>
+      <p class="lead">
+        기획안은 “좋아질 것 같다”로 끝나면 안 된다고 생각합니다.
+        <b style="color:var(--txt)">무엇이 어떻게 움직여야 성공인지</b>를 숫자로 미리 정의해 두었습니다.
+      </p>
+    </div>
+
+    <div class="grid g3 rv rv-d1" style="margin-bottom:clamp(18px,2.4vw,26px)">
+      <div class="card card--flat"><span class="card__tag">EFFECT 01</span>
+        <h4 class="h-sm" style="margin-bottom:10px">구 캐릭터의 사용처</h4>
+        <p class="small" style="font-size:13px">다양한 캐릭터 풀을 요구하게 되며, 그 과정에서 기존에 사용하지 않았던 캐릭터도 자연스럽게 활용됩니다. 캐릭터 가치의 수명을 연장하고 수집형 RPG의 핵심 재미를 강화합니다.</p></div>
+      <div class="card card--flat"><span class="card__tag">EFFECT 02</span>
+        <h4 class="h-sm" style="margin-bottom:10px">추가적인 반복 콘텐츠</h4>
+        <p class="small" style="font-size:13px">매 시즌 보스 구성·파티 전략·캐릭터 분배 방식에 따라 새로운 전략을 고민하게 만들고, 평균 플레이타임을 증가시켜 지속 플레이 동기를 제공합니다.</p></div>
+      <div class="card card--flat"><span class="card__tag">EFFECT 03</span>
+        <h4 class="h-sm" style="margin-bottom:10px">애정 캐릭터 사용</h4>
+        <p class="small" style="font-size:13px">자신이 좋아하는 캐릭터를 전략적으로 활용할 수 있으며, 캐릭터 애착과 플레이 만족도를 높이는 효과를 기대할 수 있습니다.</p></div>
+    </div>
+
+    <div class="kpis rv rv-d2" id="kpiBox">
+      <div class="kpi" style="--kc:#6ee7b7"><div class="kpi__ring">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="bgc" cx="60" cy="60" r="50"/>
+        <circle class="fgc" cx="60" cy="60" r="50" data-p="35"/></svg><b data-count="35" data-suffix="%">0%</b></div>
+        <h5>주 1회 이상<br>직접 전투 플레이율</h5><p>반복 참여율을 통해 콘텐츠 자발 몰입도와 만족도 확인</p></div>
+      <div class="kpi" style="--kc:#f3c65e"><div class="kpi__ring">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="bgc" cx="60" cy="60" r="50"/>
+        <circle class="fgc" cx="60" cy="60" r="50" data-p="50"/></svg><b data-count="50" data-suffix="%">0%</b></div>
+        <h5>리더보드<br>100위 잔류율</h5><p>고과금 유저의 지속 경쟁 참여 여부 추적</p></div>
+      <div class="kpi" style="--kc:#7dd3fc"><div class="kpi__ring">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="bgc" cx="60" cy="60" r="50"/>
+        <circle class="fgc" cx="60" cy="60" r="50" data-p="30"/></svg><b data-count="30" data-suffix="%">0%</b></div>
+        <h5>콘텐츠<br>선택 점유율</h5><p>기존 콘텐츠 대비 선호도 및 진입 비중 확인</p></div>
+      <div class="kpi" style="--kc:#ff8a5c"><div class="kpi__ring">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="bgc" cx="60" cy="60" r="50"/>
+        <circle class="fgc" cx="60" cy="60" r="50" data-p="10"/></svg><b data-count="10" data-suffix="%">0%</b></div>
+        <h5>관련 BM<br>매출 기여율</h5><p>구 캐릭터에 대한 재화 소비의 매출 변화로 과금 유도 효과 확인</p></div>
+    </div>
+
+    <div class="grid g2 rv rv-d3" style="margin-top:clamp(18px,2.4vw,26px)">
+      <div class="card card--flat"><span class="card__tag" style="--acc:var(--c3)">커뮤니티 · 리퍼럴</span>
+        <h4 class="h-sm" style="margin-bottom:12px">도전형 콘텐츠는 자연스럽게 커뮤니티를 만듭니다</h4>
+        <p class="small" style="font-size:13px;margin-bottom:14px">공식 커뮤니티(HoYoLab)에서 클리어 기록·캐릭터 조합·공략 정보가 활발히 공유되고 있으며, 콘텐츠에 대한 관심을 높이고 자연스러운 바이럴 효과를 유도할 수 있습니다.</p>
+        <div class="pkt"><span>공략 공유</span><span>클리어 기록 공유</span><span>캐릭터 조합 연구</span><span>신규 보스 추가</span><span>시즌 리더보드</span><span>대여 → 협동 콘텐츠 확장</span></div></div>
+      <div class="card" style="--acc:var(--hsr);background:linear-gradient(160deg,rgba(110,231,183,.09),rgba(255,255,255,.02))">
+        <span class="card__tag">CONCLUSION</span>
+        <blockquote class="quote" style="border-color:var(--hsr);margin-top:6px">
+          캐릭터 중심 RPG의 핵심 가치는 캐릭터 활용 경험입니다.<br>
+          애정으로 시작하는 게임에 애정이 없어진다면<br>
+          유저가 <em style="font-style:normal;color:var(--hsr)">‘남고 싶은 이유’</em>는 사라지게 될 것입니다.
+          <small>— 격전 회랑 기획서 결론</small>
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     INTERLUDE 2
+     ══════════════════════════════════════════════════════════ -->
+<section class="itl" style="--acc:var(--gi);--glow:rgba(125,211,252,.14)">
+  <div class="itl__in">
+    <span class="itl__k rv">CASE 02 — 원신</span>
+    <h2 class="itl__big rv rv-d1">
+      원소 반응은 49칸짜리 표가 아니라,<br><em>4단계의 파이프라인</em>입니다.
+    </h2>
+    <p class="itl__p rv rv-d2">
+      부착 → 반응 판정 → 데미지 계산 → 최종 처리.<br>
+      각 단계마다 어떤 변수가 오가고 어떤 패킷이 도는지까지 분해했고,
+      확인을 위해 <b style="color:var(--txt)">직접 시뮬레이터를 만들었습니다.</b>
+    </p>
+    <div class="itl__hint rv rv-d3"><i class="pulse"></i> 아래에 그 시뮬레이터를 <b>웹으로 옮겨 두었습니다. 직접 눌러 보세요</b></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CASE 02 — 원신 원소 시스템 역기획
+     ══════════════════════════════════════════════════════════ -->
+<section class="case" id="case02" style="--acc:var(--gi)" data-nav="CASE 02" data-label="원소 시스템">
+  <div class="wrap">
+
+    <div class="case-hd">
+      <div class="case-hd__no">02</div>
+      <p class="case-hd__game rv">GENSHIN IMPACT · 원소 시스템 역기획서</p>
+      <h2 class="rv rv-d1">원소 시스템을 <em>변수 단위로</em> 다시 쓰다</h2>
+      <p class="lead rv rv-d2">
+        원소 반응이 “어떤 조합이 강한가”로 소비되는 동안, 저는 그 아래에 있는
+        <b style="color:var(--txt)">부착 게이지 · 감쇠율 · 내부 부착 쿨타임 · 서버 패킷</b>을 복원했습니다.
+        기존 원소 시스템의 한계를 확인한 뒤, 데미지 계산식을 건드리지 않고 메타 고착을 푸는
+        창작 원소 <b style="color:var(--txt)">‘심연’</b>을 제안합니다.
+      </p>
+      <div class="case-hd__role rv rv-d3">
+        <span class="role">시스템 분해</span><span class="role">변수·패킷 설계</span>
+        <span class="role">플로우차트</span><span class="role">시뮬레이터 제작</span>
+        <span class="role">전투 메타 분석</span><span class="role">창작 시스템 제안</span>
+      </div>
+      <dl class="qbar rv rv-d4">
+        <div><dt>작업 기간</dt><dd>2025.01.13 ~ 02.21</dd></div>
+        <div><dt>분석 대상</dt><dd>7원소 × 반응 · 성장 시스템</dd></div>
+        <div><dt>산출물</dt><dd>역기획서 · 플로우차트 · 시뮬레이터</dd></div>
+        <div><dt>제안</dt><dd>제8원소 ‘심연’ · 100레벨 확장</dd></div>
+      </dl>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 기획 의도 ────────────────────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">1 · INTENT</span>
+      <h3 class="h-md" style="margin:18px 0 14px">왜 원소 시스템을 분해했는가</h3>
+      <p class="lead">
+        게임 내 원소 시스템을 면밀히 분석하고, 이후 업데이트에 따라 변화하는 트렌드를 반영하여 지속적인 개선과 확장을 목표로 했습니다.
+        <b style="color:var(--txt)">메타의 고착화를 방지하고, 다양한 플레이 스타일을 유도</b>하여 보다 전략적인 플레이 경험을 제공하는 것이 핵심 목표입니다.
+      </p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card rv rv-d1"><span class="card__tag">STEP 01</span>
+        <h4 class="h-sm" style="margin-bottom:12px">기존 원소 시스템 분석</h4>
+        <ul class="mn" style="border:0;background:none;padding:0">
+          <li>원소 반응 시스템의 작동 방식 및 상호작용 구조 분석</li>
+          <li>원소 반응의 흐름을 재구성해 플로우차트로 정리</li>
+          <li>특정 원소 조합의 강세로 인한 밸런스 문제 파악</li></ul></div>
+      <div class="card rv rv-d2"><span class="card__tag">STEP 02</span>
+        <h4 class="h-sm" style="margin-bottom:12px">원소 조합의 다양성 확보</h4>
+        <ul class="mn" style="border:0;background:none;padding:0">
+          <li>특정 메타에 의존하지 않고 다양한 조합이 활용되도록 설계</li>
+          <li>각 원소의 활용도를 높여 전략적 선택지 제공</li>
+          <li>신규·기존 원소 간 시너지 강화</li></ul></div>
+      <div class="card rv rv-d3"><span class="card__tag">STEP 03</span>
+        <h4 class="h-sm" style="margin-bottom:12px">밸런스 및 업데이트 방향</h4>
+        <ul class="mn" style="border:0;background:none;padding:0">
+          <li>신규 캐릭터·원소가 메타에 미치는 영향 분석</li>
+          <li>특정 조합의 과도한 강세 방지</li>
+          <li>지속 업데이트로 다양한 플레이 스타일 유도</li></ul></div>
+    </div>
+
+    <!-- ── 시뮬레이터 ───────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">2 · SIMULATOR</span>
+      <h3 class="h-lg" style="margin:18px 0 14px">원소 반응 시뮬레이터</h3>
+      <p class="lead">
+        문서로 정리한 규칙이 실제로 맞는지 검증하기 위해 Unity로 시뮬레이터를 제작했습니다.
+        <b style="color:var(--txt)">아래는 그 시뮬레이터를 웹으로 다시 구현한 것입니다.</b>
+        강도를 고르고 원소를 눌러 부착시키면, 게이지가 감쇠율대로 줄어들고 두 원소가 만나면 반응이 발생합니다.
+      </p>
+    </div>
+
+    <div class="sim">
+      <!-- 좌: 조작 -->
+      <div class="simbox rv rv-d1">
+        <h4>원소 부착 · 반응 판정</h4>
+        <p class="small">① 원소 강도 선택 → ② 원소 버튼으로 부착 → ③ 두 원소가 모이면 반응 발생</p>
+
+        <div class="pwr" id="pwrRow">
+          <button class="act" data-p="0">약 부착<span>1A · 9.5s</span></button>
+          <button data-p="1">중 부착<span>2B · 6.0s</span></button>
+          <button data-p="2">강 부착<span>4C · 4.25s</span></button>
+        </div>
+
+        <div class="els" id="elRow"></div>
+
+        <div class="slots">
+          <div class="slot"><span class="slot__k">AURA (선)</span>
+            <span class="slot__d" id="auraD"></span>
+            <span class="slot__v" id="auraV">—</span>
+            <span class="gauge" id="auraG"><i></i></span></div>
+          <div class="slot"><span class="slot__k">TRIGGER (후)</span>
+            <span class="slot__d" id="trigD"></span>
+            <span class="slot__v" id="trigV">—</span>
+            <span class="gauge" id="trigG"><i></i></span></div>
+          <div class="slot"><span class="slot__k">제3 게이지</span>
+            <span class="slot__d" id="thirdD"></span>
+            <span class="slot__v" id="thirdV">—</span>
+            <span class="gauge" id="thirdG"><i></i></span></div>
+        </div>
+
+        <div class="result" id="simResult">
+          <span class="rk" style="background:rgba(255,255,255,.06);color:var(--txt3)">STANDBY</span>
+          <b style="color:var(--txt3);font-size:17px">원소를 부착해 주세요</b>
+          <p>바람·바위는 우선 부착이 불가능해 Aura가 될 수 없습니다. 이미 부착된 원소를 재반응(확산)시키거나 보호막(결정화)을 만듭니다.</p>
+        </div>
+
+        <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" id="simReset" style="padding:11px 18px;font-size:12.5px">초기화</button>
+          <a class="btn" href="https://github.com/SeokYi16/Genshin_Elemntal_Reaction" target="_blank" rel="noopener"
+             style="padding:11px 18px;font-size:12.5px;border-color:rgba(125,211,252,.4);color:var(--gi)">원본 Unity 프로젝트 ↗</a>
+        </div>
+        <div class="simlog" id="simLog"></div>
+      </div>
+
+      <!-- 우: 규칙 -->
+      <div class="rv rv-d2" style="display:flex;flex-direction:column;gap:clamp(14px,1.8vw,20px)">
+        <div class="simbox">
+          <h4>단일 원소 지속 시간 · 감쇠율</h4>
+          <p class="small" style="margin-bottom:18px">강도에 따라 공격 후 적에게 남아 있는 원소의 시간이 달라집니다.</p>
+          <div class="grid" style="gap:10px">
+            <div style="display:grid;grid-template-columns:74px 1fr 62px;gap:12px;align-items:center">
+              <span class="mono" style="color:#6ee7b7">A · 약</span>
+              <span class="gauge" style="--sc:#6ee7b7;height:9px"><i style="width:100%"></i></span>
+              <span class="mono" style="text-align:right;color:var(--txt2)">9.5초</span></div>
+            <div style="display:grid;grid-template-columns:74px 1fr 62px;gap:12px;align-items:center">
+              <span class="mono" style="color:#ff5470">B · 중</span>
+              <span class="gauge" style="--sc:#ff5470;height:9px"><i style="width:63%"></i></span>
+              <span class="mono" style="text-align:right;color:var(--txt2)">6.0초</span></div>
+            <div style="display:grid;grid-template-columns:74px 1fr 62px;gap:12px;align-items:center">
+              <span class="mono" style="color:#8b7cff">C · 강</span>
+              <span class="gauge" style="--sc:#8b7cff;height:9px"><i style="width:45%"></i></span>
+              <span class="mono" style="text-align:right;color:var(--txt2)">4.25초</span></div>
+          </div>
+          <div class="notice" style="margin-top:18px">
+            <b>우선 부착(Aura) 시</b> 20%가 감소된 상태에서 부착됩니다.<br>
+            <b>같은 원소 중첩 시</b> — Aura 강도 &gt; Trigger 강도이면 그대로 유지(4C 후 1A → <b>4C</b>).
+            Aura 강도 &lt; Trigger 강도이면 Aura의 감쇠율을 따라가며 지속 시간이 늘어납니다(1A 후 4C → <b>4A</b>).
+          </div>
+        </div>
+
+        <div class="simbox">
+          <h4>용어 정의</h4>
+          <p class="small" style="margin-bottom:16px">문서 전체에서 사용한 기준 용어입니다.</p>
+          <table class="vartbl">
+            <tbody>
+              <tr><td style="width:88px;font-weight:700;color:var(--txt2)">GU</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">원소 공격 후 원소가 유지되는 시간(게이지)</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">감쇠율</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">원소 게이지가 줄어드는 속도(/s)</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">Aura</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">반응하는 두 원소 중 선순위로 공격한 원소</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">Trigger</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">반응하는 두 원소 중 후순위로 공격한 원소</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">3중 반응</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">반응하지 않는 두 원소 사용 후 제3원소로 반응을 일으키는 방식</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">제3 게이지</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">특정 원소 반응이 원소 게이지 외 다른 게이지를 가지는 경우</td></tr>
+              <tr><td style="font-weight:700;color:var(--txt2)">원소 보호막</td><td colspan="2" style="font-family:var(--sans);color:var(--txt3);font-size:12px;text-align:left">원소 반응으로 제거 가능한 보호막. 보호막이 있으면 몬스터는 내성과 데미지 감소 효과를 받음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 반응표 ───────────────────────────────────── -->
+    <div class="chartbox rv" style="margin-top:clamp(20px,2.6vw,30px)">
+      <div class="chart-hd">
+        <div><h4>원소 반응 표 · 7 × 7</h4><p>세로 = Aura(선 부착) / 가로 = Trigger(후 부착) · 시뮬레이터와 연동됩니다</p></div>
+        <div class="legend">
+          <span><i class="r-amp" style="background:rgba(92,232,198,.35)"></i>증폭</span>
+          <span><i style="background:rgba(139,124,255,.4)"></i>격변</span>
+          <span><i style="background:rgba(110,231,183,.3)"></i>확산</span>
+          <span><i style="background:rgba(243,198,94,.4)"></i>결정화</span>
+        </div>
+      </div>
+      <div class="tblwrap" style="background:none;border:0;padding:0">
+        <table class="mtx" id="mtx"></table>
+      </div>
+      <div class="grid g2" style="margin-top:20px;gap:14px">
+        <p class="figcap" style="margin:0"><b style="color:var(--txt2)">증폭</b> · 물 &gt; 불 &gt; 얼음 순으로 부착에 대한 강함을 나타냄<br>
+          <b style="color:var(--txt2)">격변</b> · 데미지 방식이 캐릭터의 레벨, 원소 마스터리에 의해서만 영향을 받음</p>
+        <p class="figcap" style="margin:0"><b style="color:var(--txt2)">확산</b> · 우선 부착이 불가능하며 부착된 원소를 재반응시킴<br>
+          <b style="color:var(--txt2)">결정화</b> · 우선 부착이 불가능하며 부착된 원소에 해당되는 보호막을 얻음</p>
+      </div>
+    </div>
+
+    <!-- ── 시스템 파이프라인 ────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">3 · SYSTEM BREAKDOWN</span>
+      <h3 class="h-lg" style="margin:18px 0 14px">원소 전투는 이렇게 처리됩니다</h3>
+      <p class="lead">
+        서버는 플레이어와 몬스터의 정보를 가져와 최종 데미지를 계산합니다.
+        각 단계를 <b style="color:var(--txt)">정의 · 목표 · 프로세스 · 필요 변수 · 패킷</b>까지 분해했습니다.
+        단계를 눌러 상세를 확인해 보세요.
+      </p>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="pipe" id="pipeBtns">
+        <button class="act" data-pp="0"><span>PHASE 01</span><b>원소 부착</b></button>
+        <button data-pp="1"><span>PHASE 02</span><b>원소 반응</b></button>
+        <button data-pp="2"><span>PHASE 03</span><b>데미지 계산</b></button>
+        <button data-pp="3"><span>PHASE 04</span><b>최종 데미지</b></button>
+        <button data-pp="4"><span>BRANCH</span><b>반응 없음 / 3중</b></button>
+        <button data-pp="5"><span>BRANCH</span><b>원소 제거</b></button>
+      </div>
+      <div class="simbox" id="pipeBody"></div>
+    </div>
+
+    <!-- ── 데미지 공식 ──────────────────────────────── -->
+    <h4 class="h-sm rv" style="margin:clamp(38px,4.6vw,56px) 0 18px;color:var(--txt2)">최종 데미지 계산식</h4>
+    <div class="formula rv rv-d1" id="formula">
+      <span class="fterm">기본 공격력</span><span class="fop">×</span>
+      <span class="fterm">스킬 배율</span><span class="fop">×</span>
+      <span class="fterm">(1 + 피해 보너스)</span><span class="fop">×</span>
+      <span class="fterm">방어 보정</span><span class="fop">×</span>
+      <span class="fterm">(1 − 원소 내성)</span><span class="fop">×</span>
+      <span class="fterm" style="border-color:rgba(125,211,252,.5);color:var(--gi)">원소 반응 계수</span><span class="fop">×</span>
+      <span class="fterm">(1 + 치명타 피해)</span>
+    </div>
+    <p class="figcap rv rv-d2" style="text-align:center;max-width:74ch;margin:16px auto 0">
+      원신의 최종 데미지 공식은 단순한 스탯 누적이 아니라 <b style="color:var(--txt2)">곱연산 기반의 최적화된 조합</b>이 핵심입니다.
+      공격력·원소 피해 보너스·특정 피해 보너스가 합산이 아니라 서로 곱해지며 배율을 증폭시키기 때문에,
+      하나의 요소에만 집중하기보다 균형 잡힌 스탯 조정이 필수적입니다.
+      <b style="color:var(--gi)">— 이 구조가 뒤에 제안할 ‘심연’의 설계 근거가 됩니다.</b>
+    </p>
+
+    <div class="rule"></div>
+
+    <!-- ── 문제: 메타 & 성능 격차 ───────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">4 · META PROBLEM</span>
+      <h3 class="h-md" style="margin:18px 0 14px">그리고 같은 문제가 여기서도 발견됩니다</h3>
+      <p class="lead">
+        원신 역시 파워 인플레이션을 겪고 있습니다. 다만 형태가 다릅니다.
+        <b style="color:var(--txt)">서포터는 오래 살아남고 딜러는 빠르게 도태되는</b> 비대칭 구조입니다.
+      </p>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:clamp(18px,2.4vw,26px)">
+      <div class="card rv rv-d1"><span class="card__tag" style="--acc:var(--red)">문제 01</span>
+        <h4 class="h-sm" style="margin-bottom:12px">엔드 콘텐츠의 서포터 점유</h4>
+        <p class="small" style="font-size:13px">특정 조합과 관계없이 강력한 버프를 제공하는 범용 서포터가 항상 기용되면서, 다른 캐릭터들의 사용률이 상대적으로 낮습니다.</p></div>
+      <div class="card rv rv-d2"><span class="card__tag" style="--acc:var(--red)">문제 02</span>
+        <h4 class="h-sm" style="margin-bottom:12px">캐릭터 간 성능 격차</h4>
+        <p class="small" style="font-size:13px">출시 3~5년이 지난 구버전(1~2 버전) 캐릭터가 여전히 사용되는 반면, 출시 4~8개월 된 최근(4버전) 캐릭터는 경쟁력이 낮아 빠르게 밀려납니다.</p></div>
+      <div class="card rv rv-d3"><span class="card__tag" style="--acc:var(--red)">문제 03</span>
+        <h4 class="h-sm" style="margin-bottom:12px">딜러 / 서포터 밸런스 비대칭</h4>
+        <p class="small" style="font-size:13px">서포터의 파워 인플레이션은 느리고 딜러는 빠르게 도태되는 구조. 신규 딜러는 출시 직후를 지나면 사용되지 않는 경우가 많습니다.</p></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="chartbox rv rv-d1">
+        <div class="chart-hd"><div><h4>신규 캐릭터 vs 기존 캐릭터 데미지 격차</h4>
+          <p>세대 간 성능 차이 · 배수</p></div></div>
+        <div class="grid" style="gap:18px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:9px">
+              <span style="color:var(--txt2)">전용 무기 포함</span><span class="mono" style="color:var(--c2)">1.3 ~ 1.4x / 1.2 ~ 1.8x</span></div>
+            <div class="gauge" style="height:12px;--sc:var(--c2)"><i data-fill="46"></i></div>
+            <p class="small" style="margin-top:8px;font-size:11.5px">기본 데미지 1.3~1.4배 · 원소 폭발 데미지 1.2~1.8배 차이</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:9px">
+              <span style="color:var(--txt2)">전용 무기 미포함</span><span class="mono" style="color:var(--red)">1.6 ~ 1.8x / 1.2 ~ 2.0x</span></div>
+            <div class="gauge" style="height:12px;--sc:var(--red)"><i data-fill="88"></i></div>
+            <p class="small" style="margin-top:8px;font-size:11.5px">기본 데미지 1.6~1.8배 · 원소 폭발 데미지 1.2~2배 차이. <b style="color:var(--txt2)">무기가 없어도 큰 성능 차이가 발생합니다.</b></p>
+          </div>
+        </div>
+        <p class="figcap">신규 캐릭터가 출시될수록 기존 캐릭터와의 데미지 격차가 점점 벌어지고 있습니다. 기존 캐릭터의 상향 조정 없이 신규 캐릭터의 강함만 강조되면서, 메타를 따라가지 못하는 유저가 어려움을 겪습니다.</p>
+      </div>
+
+      <div class="chartbox rv rv-d2">
+        <div class="chart-hd"><div><h4>몬스터 메타의 변천</h4><p>플레이어를 강제하는 기믹의 진화</p></div></div>
+        <div class="tl" id="metaTl">
+          <div class="tlitem" style="--tc:#7dd3fc"><time>2020.09.28 · 1.0 VER</time>
+            <b>특정 원소 보호막</b><p>특정 원소를 사용해야 보호막을 효과적으로 제거할 수 있도록 설계. 다양한 원소 조합을 고려하도록 유도하고, 같은 원소·캐릭터만 쓰는 단조로운 패턴을 방지.</p></div>
+          <div class="tlitem" style="--tc:#6ee7b7"><time>2021.03.17 · 1.4 VER</time>
+            <b>강화된 특정 원소 보호막</b><p>초기보다 강력한 보호막이 등장. 특정 원소가 아니면 파괴가 매우 어려운 구조로 원소 상성과 조합의 전략성을 강조하고 전투 긴장감을 유지.</p></div>
+          <div class="tlitem" style="--tc:#f3c65e"><time>2021.10.13 · 2.2 VER</time>
+            <b>출혈 피해 시스템</b><p>보호막이 너무 강해져 일반 공격으로는 피해를 줄 수 없는 상황을 보완. 보호막을 직접 파괴하지 않아도 피해를 줄 수 있게 하여 <b style="color:var(--txt2)">선택 폭이 좁아지는 것을 방지.</b></p></div>
+          <div class="tlitem" style="--tc:#ff8a5c"><time>2023.08.16 · 4.0 VER</time>
+            <b>프뉴마 (특수 메커니즘)</b><p>특정 몬스터에만 적용되는 새로운 기믹 도입. 기존 캐릭터로는 공략이 어렵고 신규 캐릭터와의 연계를 강화해 신규 출시의 가치를 높임.</p></div>
+          <div class="tlitem" style="--tc:#ff5470"><time>2024.08.28 · 5.0 VER</time>
+            <b>밤혼 (특수 메커니즘)</b><p>원소 반응 횟수로 제거 가능하며, 해당 메커니즘 보유 캐릭터는 반응 횟수가 3배 적용. 파훼 실패 시 데미지 20~60% 감소, 일부 보스는 즉사 패턴 보유.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:clamp(18px,2.4vw,26px);--acc:var(--red);
+         background:linear-gradient(160deg,rgba(255,84,112,.07),rgba(255,255,255,.02))">
+      <span class="card__tag">새로운 메커니즘의 함정</span>
+      <div class="grid g2" style="align-items:start">
+        <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+          원신은 파워 인플레이션에 대한 반발을 줄이기 위해, 단순히 더 강한 캐릭터를 내는 대신
+          <b style="color:var(--txt)">새로운 메커니즘</b>을 도입했습니다. 데미지는 유지하면서 신규 지역에서 신규 캐릭터만의 특혜를 부여하는 방식입니다.
+          그러나 이 방식은 <b style="color:var(--txt)">신규 캐릭터를 뽑지 않으면 게임을 깨기 어려운 구조</b>를 만들어 오히려 반발을 심화시켰습니다.
+        </p>
+        <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85">
+          게다가 해당 메커니즘은 특정 지역에서만 활용 가능하기에, 다른 지역이 출시되면 그 캐릭터의 가치는 급락합니다.
+          가장 효과적인 대안은 <b style="color:var(--txt)">기존 캐릭터의 가치를 높여 주는 서포터</b>지만, 이미 범용 서포터가 많아 차별화가 어렵습니다.
+          <b style="color:var(--gi)">→ 특정 지역에 한정되지 않는 범용 메커니즘이 필요하다는 결론에 도달했습니다.</b>
+        </p>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 제8원소 심연 ─────────────────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">5 · PROPOSAL</span>
+      <h3 class="h-lg" style="margin:18px 0 14px">제8원소 · <em style="font-style:normal;color:var(--c3)">심연</em></h3>
+      <p class="lead">
+        스토리상 주인공은 심연의 힘에 특수한 내성을 가지며 이를 흡수할 수 있는 존재로 암시됩니다.
+        또한 심연의 힘은 원소보다 오래되었고 더 강력하다는 점이 여러 대화에서 드러납니다.
+        <b style="color:var(--txt)">즉, 세계관 위에 이미 자리가 마련되어 있는 원소입니다.</b>
+      </p>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="card rv rv-d1" style="--acc:var(--c3);background:linear-gradient(160deg,rgba(139,124,255,.1),rgba(255,255,255,.02))">
+        <span class="card__tag">CONCEPT</span>
+        <blockquote class="quote" style="border-color:var(--c3);font-size:clamp(15px,1.9vw,20px)">
+          “인간에게도 방법은 있어. 우린 「신이 선택한 자」의 들러리가 아니야.<br>
+          세상 밖에서 우린 세상을 부정할 힘을 얻었어.”
+          <small>— 원신 ‘발자취’ PV 中</small>
+        </blockquote>
+        <p class="small" style="font-size:13px;margin-top:20px;color:var(--txt2);line-height:1.85">
+          심연 교단의 목적이 켄리아의 재건이라는 내용을 토대로, <b style="color:var(--txt)">모형은 켄리아 문장</b>,
+          색은 심연 침식의 색인 보라와 남색, 채워져 있는 하늘색과 흰색은 켄리아의 국화를 상징하는 색으로 구성해
+          이후 출시할 켄리아와 심연 간의 연관성을 높일 수 있도록 설계했습니다.
+        </p>
+      </div>
+
+      <div class="simbox rv rv-d2" style="--acc:var(--c3)">
+        <h4 style="margin-bottom:18px">상응 시스템 · 5가지 규칙</h4>
+        <ol class="flowlist" style="--acc:var(--c3)">
+          <li><b style="color:var(--txt)">이후 부착 시 먼저 붙어 있는 원소를 제거합니다.</b><br>
+            <span style="font-size:12px;color:var(--txt3)">스토리상 심연의 힘이 모든 것을 집어삼킨다는 설정 / 3중 원소 반응과 겹치지 않기 위해</span></li>
+          <li><b style="color:var(--txt)">원소 반응 시 원소의 강도와 무관하게 모든 원소를 제거합니다.</b><br>
+            <span style="font-size:12px;color:var(--txt3)">여러 원소 반응을 통한 극딜 방지</span></li>
+          <li><b style="color:var(--txt)">심연 디버프 부착 시 같은 원소로 공격하면 내성이 추가 감소합니다.</b><br>
+            <span style="font-size:12px;color:var(--txt3)">최소 10% ~ 최대 30% · 공격 1번당 2% 감소</span></li>
+          <li><b style="color:var(--txt)">심연 디버프는 중첩되지 않고, 새로 걸리면 기존 디버프가 사라집니다.</b><br>
+            <span style="font-size:12px;color:var(--txt3)">강력한 디버프를 연속으로 붙이는 것을 방지</span></li>
+          <li><b style="color:var(--txt)">원소 반응 시 디버프 시간은 남은 심연 부착 시간을 따라가며 1.0x 배수를 가집니다.</b><br>
+            <span style="font-size:12px;color:var(--txt3)">약 부착 9.5초 / 중 부착 12초 / 강 부착 18초 · 캐릭터 평균 메인 딜 사이클 13초</span></li>
+        </ol>
+        <div class="notice" style="margin-top:20px">
+          심연 캐릭터는 기존 캐릭터의 데미지를 올려주면서 <b>스택 중첩형 디버프</b>로 설계되어,
+          심연 원소를 중첩으로 사용할 수 없고 단일로 데미지를 증가시켜 주는 <b>서포터 포지션</b>입니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:clamp(18px,2.4vw,26px);align-items:start">
+      <div class="simbox">
+        <h4 style="margin-bottom:6px">왜 필요한가</h4>
+        <p class="small" style="margin-bottom:20px">기존 계산식을 변경하지 않고 <b style="color:var(--txt2)">합연산</b>을 통해 다양한 원소를 쓸 수 있게 밸런스 조정이 가능합니다.</p>
+        <div class="mini" style="grid-template-columns:1fr;gap:11px">
+          <div class="mn" style="--mc:var(--c3)"><b>기존 원소 시스템의 한계 보완</b>
+            <p>일부 조합이 과도하게 강하거나 특정 원소는 활용도가 낮습니다. 심연 디버프를 추가하면 다양한 원소 조합을 전략적으로 활용할 수 있도록 개선 가능합니다.</p></div>
+          <div class="mn" style="--mc:var(--c3)"><b>밸런스 조정 및 전략성 강화</b>
+            <p>증발·융해 같은 특정 조합만이 극딜 메타를 형성하는 문제를 해결하고, 단순 딜 증가가 아닌 지속적인 상태 이상 및 전투 변화를 유도합니다.</p></div>
+          <div class="mn" style="--mc:var(--c3)"><b>디버프 악용 방지</b>
+            <p>기존 디버프가 중첩되면 밸런스가 무너질 수 있습니다. 새로운 디버프 시스템으로 중첩을 방지하면서도 효과적인 약화 기제를 추가합니다.</p></div>
+        </div>
+      </div>
+
+      <div class="simbox">
+        <h4 style="margin-bottom:6px">게임 내 기대 효과</h4>
+        <p class="small" style="margin-bottom:20px">유저 만족과 사업적 효과를 동시에 겨냥한 6가지 방향입니다.</p>
+        <div class="grid" style="gap:10px">
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">범용 서포터 견제</b>
+            <p class="small" style="font-size:12px;margin-top:5px">데미지 증가형이 아닌 내성 감소가 핵심인 서포터의 활용을 강조해 특정 서포터 의존도를 낮추고 메타 고착을 방지</p></div>
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">온필드 서브딜러 상향</b>
+            <p class="small" style="font-size:12px;margin-top:5px">반응으로 디버프를 누적하는 방식이라 온필드 지속 공격의 필요성이 상승 → 잘 활용되지 않던 서브딜러의 육성 요구</p></div>
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">사용률이 낮은 캐릭터 기용</b>
+            <p class="small" style="font-size:12px;margin-top:5px">신규 원소와의 반응이 특정 캐릭터와 시너지를 이루도록 설계하면 기존 메타 밖 캐릭터의 활용도가 증가</p></div>
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">돌파(과금) 캐릭터 가치 보존</b>
+            <p class="small" style="font-size:12px;margin-top:5px">돌파 효과로 내성 감소를 보유한 캐릭터와 결합해 더 큰 시너지를 발휘 → 과금 유저의 투자 가치 보존</p></div>
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">원소 반응 재조정의 계기</b>
+            <p class="small" style="font-size:12px;margin-top:5px">신규 원소 추가를 계기로 기존 반응 체계의 순서와 격차를 조정하면 더 균형 잡힌 전투 환경을 조성 가능</p></div>
+          <div style="padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+            <b style="font-size:12.5px;color:var(--gi)">반응 간 밸런스 유지</b>
+            <p class="small" style="font-size:12px;margin-top:5px">낮은 데미지로 외면받던 반응을 <b style="color:var(--txt2)">따로 패치하지 않고</b> 증감시킬 수 있으며, 추후 캐릭터로 특정 반응 컨셉을 살릴 수 있음</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 성장 시스템 / 100레벨 ────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">6 · GROWTH</span>
+      <h3 class="h-md" style="margin:18px 0 14px">100레벨 확장 — 확장했을 때 무엇이 깨지는가</h3>
+      <p class="lead">
+        레벨 상한 확장은 가장 손쉬운 성장 콘텐츠처럼 보이지만,
+        원신의 반응 구조에서는 <b style="color:var(--txt)">같은 반응을 쓰는 캐릭터 간 격차를 벌리는</b> 부작용이 있습니다.
+      </p>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="chartbox rv rv-d1">
+        <div class="chart-hd"><div><h4>구간별 필요 경험치</h4><p>레벨 후반으로 갈수록 급격히 증가</p></div>
+          <div class="legend"><span><i style="background:#7dd3fc"></i>캐릭터</span>
+            <span><i style="background:#f3c65e"></i>무기 5성</span><span><i style="background:#8b7cff"></i>무기 4성</span></div></div>
+        <svg class="svgchart" id="expChart" viewBox="0 0 620 280" role="img" aria-label="구간별 필요 경험치"></svg>
+        <p class="figcap">캐릭터 80~90 구간이 전체 필요 경험치의 <b style="color:var(--txt2)">41%</b>를 차지합니다. 100레벨을 붙이면 이 곡선이 한 번 더 꺾입니다.</p>
+      </div>
+
+      <div class="rv rv-d2" style="display:flex;flex-direction:column;gap:14px">
+        <div class="simbox" style="--acc:var(--red)">
+          <h4 style="margin-bottom:16px">확장 시 생기는 문제점</h4>
+          <div class="grid" style="gap:11px">
+            <div class="mn" style="--mc:var(--red)"><b>① 추가 스탯에 따른 밸런스 붕괴</b>
+              <p>증폭 반응은 캐릭터의 능력치를 기준으로 데미지가 증가하고, 격변·격화 반응은 캐릭터 레벨을 따라가 1.4배 증가합니다.
+                돌파 시 증가하는 스탯 차이로 <b style="color:var(--txt2)">같은 원소 반응을 쓰는 캐릭터 간 격차가 심해질 수 있습니다.</b></p></div>
+            <div class="mn" style="--mc:var(--red)"><b>② 월드 PVE 난이도 재조정</b>
+              <p>플레이어가 강해지면서 필드 난이도, 보스, 이벤트 콘텐츠에 추가적인 난이도 조정이 다시 필요해집니다.</p></div>
+          </div>
+        </div>
+        <div class="simbox" style="--acc:var(--c1)">
+          <h4 style="margin-bottom:16px">완화 방법 · 4안</h4>
+          <ol class="flowlist" style="--acc:var(--c1)">
+            <li>80→90 / 90→100 으로 성장하는 재화 완화</li>
+            <li>90→100의 추가 성장 스탯을 절반 수준으로 낮춰 90/100 간 격차를 줄이거나, 90레벨 유저를 레벨 보정으로 경쟁력 유지</li>
+            <li>100레벨 달성 시 캐릭터의 색상·이펙트 변화를 주어 <b style="color:var(--txt)">‘선택을 통한 만족’의 영역</b>으로 설계</li>
+            <li>점진적 레벨 개편을 통해 엔드 콘텐츠의 난이도 상향</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     INTERLUDE 3
+     ══════════════════════════════════════════════════════════ -->
+<section class="itl" style="--acc:var(--ww);--glow:rgba(251,146,60,.15)">
+  <div class="itl__in">
+    <span class="itl__k rv">CASE 03 — 명조</span>
+    <h2 class="itl__big rv rv-d1">
+      회피는 안전하지만 소극적이고,<br><em>패링은 위험하지만 크게 돌려받습니다.</em>
+    </h2>
+    <p class="itl__p rv rv-d2">
+      이건 취향의 문제가 아니라 설계의 문제입니다.<br>
+      판정 우선순위, 무적 프레임, 실패 페널티 — 이 세 가지가 손맛을 만듭니다.
+    </p>
+    <div class="itl__hint rv rv-d3"><i class="pulse"></i> 바로 아래에서 <b>패링 타이밍을 직접 잡아 볼 수 있습니다</b></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CASE 03 — 명조 전투 시스템 역기획
+     ══════════════════════════════════════════════════════════ -->
+<section class="case" id="case03" style="--acc:var(--ww)" data-nav="CASE 03" data-label="전투 시스템">
+  <div class="wrap">
+
+    <div class="case-hd">
+      <div class="case-hd__no">03</div>
+      <p class="case-hd__game rv">WUTHERING WAVES · 2.1.1 VER · 전투 시스템 역기획서</p>
+      <h2 class="rv rv-d1">손맛을 <em>판정과 프레임으로</em> 번역하다</h2>
+      <p class="lead rv rv-d2">
+        명조는 회피·패링·변주·반주처럼 <b style="color:var(--txt)">정밀한 타이밍 입력</b>을 요구하는 액션을 중심으로 전투를 설계했습니다.
+        저는 이 전투를 판정 범위(Hitbox / DodgeRange / ParryRange), 무적 프레임, 경직 등급, 게이지 사이클로 분해하고
+        각각을 변수·패킷 단위 프로세스로 재구성했습니다.
+      </p>
+      <div class="case-hd__role rv rv-d3">
+        <span class="role">전투 시스템 분해</span><span class="role">판정 설계</span>
+        <span class="role">데이터 정의</span><span class="role">몬스터 FSM</span>
+        <span class="role">타겟팅 알고리즘</span><span class="role">딜 사이클 분석</span>
+      </div>
+      <dl class="qbar rv rv-d4">
+        <div><dt>작업 기간</dt><dd>2025.03.13 ~ 04.05</dd></div>
+        <div><dt>엔진</dt><dd>언리얼 엔진 4.26</dd></div>
+        <div><dt>범위</dt><dd>전투 모듈 (탐색 모듈 제외)</dd></div>
+        <div><dt>수치</dt><dd>세부 수치는 게임 내 데이터로 대체</dd></div>
+      </dl>
+    </div>
+
+    <div class="rule"></div>
+
+    <!-- ── 패링 미니게임 ────────────────────────────── -->
+    <div class="sec-head rv">
+      <span class="eyebrow">1 · PLAY IT</span>
+      <h3 class="h-lg" style="margin:18px 0 14px">먼저, 직접 해 보시죠.</h3>
+      <p class="lead">
+        적이 특정 스킬을 사용할 때 <b style="color:var(--txt)">패링 가능 범위</b>가 열립니다.
+        그 짧은 구간에 공격을 맞추면 적의 스킬이 취소되고 공진 수치(그로기)가 크게 감소합니다.
+        놓치면 일반 피격보다 강력한 <b style="color:var(--txt)">크리티컬 피격</b>과 넉백을 받습니다.
+        <b style="color:var(--ww)">직접 눌러 보면, 이 설계가 왜 “높은 리스크 · 높은 보상”인지 몸으로 이해됩니다.</b>
+      </p>
+    </div>
+
+    <div class="pg rv rv-d1" id="pgame">
+      <div class="pg__hd">
+        <div><h4>패링 타이밍 체험</h4>
+          <p>적 스킬이 시작되면 흰 커서가 움직입니다. <b style="color:var(--ww)">주황색 구간</b>에서 패링(Space / 클릭)하면 성공.</p></div>
+        <div class="pg__btns" style="margin:0">
+          <button class="pgb pgb--parry" id="btnParry" type="button">패링 &nbsp;<span style="opacity:.65;font-size:11px">SPACE</span></button>
+          <button class="pgb pgb--dodge" id="btnDodge" type="button">회피 &nbsp;<span style="opacity:.65;font-size:11px">SHIFT</span></button>
+        </div>
+      </div>
+
+      <div class="pg__track" id="pgTrack">
+        <div class="pg__zone pg__zone--prep" id="zPrep"><em>패링 준비 시간</em></div>
+        <div class="pg__zone pg__zone--win" id="zWin"><em>패링 가능 시간</em></div>
+        <div class="pg__head" id="pgHead"></div>
+        <span class="pg__lbl">ENEMY SKILL — 대시 시간 포함 패턴</span>
+      </div>
+
+      <div class="pg__stats">
+        <div class="pgs"><span>적 공진 수치</span><b id="stStag" style="color:var(--ww)">100</b>
+          <div class="pg__bar"><i id="barStag" style="width:100%"></i></div></div>
+        <div class="pgs"><span>협주 게이지</span><b id="stConc" style="color:#93b8f5">0</b>
+          <div class="pg__bar"><i id="barConc" style="width:0;background:linear-gradient(90deg,#7ba3e8,#93b8f5)"></i></div></div>
+        <div class="pgs"><span>패링 성공 / 시도</span><b><span id="stOk">0</span><span style="color:var(--txt3);font-size:15px"> / <span id="stTry">0</span></span></b></div>
+        <div class="pgs"><span>플레이어 체력</span><b id="stHp" style="color:var(--red)">100</b>
+          <div class="pg__bar"><i id="barHp" style="width:100%;background:linear-gradient(90deg,#ff5470,#ff8a5c)"></i></div></div>
+      </div>
+
+      <div class="pg__msg" id="pgMsg">적의 패링 가능 패턴이 반복됩니다. 타이밍을 잡아 보세요.</div>
+
+      <p class="figcap" style="margin-top:18px">
+        <b style="color:var(--txt2)">이 체험이 증명하는 설계 의도</b> — 회피는 언제든 누를 수 있고 무적을 얻지만 공진 수치를 깎지 못합니다.
+        패링은 특정 공격에만, 정확한 타이밍에만 성립하지만 성공하면 스킬 자체를 취소하고 적을 그로기로 몰아넣습니다.
+        <b style="color:var(--ww)">숙련도가 곧 전투 시간의 단축으로 환산되는 구조</b>입니다.
+      </p>
+    </div>
+
+    <!-- ── 회피 vs 패링 비교 ────────────────────────── -->
+    <div class="tblwrap rv" style="margin-top:clamp(18px,2.4vw,26px)">
+      <table class="cmp" id="wwTbl">
+        <thead><tr><th>구분</th><th>회피 (Dodge)</th><th style="color:var(--ww)">패링 (Parry)</th></tr></thead>
+        <tbody>
+          <tr><th>피격 판정</th><td>무적</td><td>다른 적들을 통해 피격 가능</td></tr>
+          <tr><th>실행 난이도</th><td>쉬움</td><td>어려움</td></tr>
+          <tr><th>실패 시 페널티</th><td>크리티컬 피격, 넉백 발생</td><td>크리티컬 피격, 넉백 발생</td></tr>
+          <tr><th>공진 수치 감소</th><td>없음</td><td>패링 시 크게 감소 (적을 그로기 상태로 유도 가능)</td></tr>
+          <tr><th>사용 가능 횟수</th><td>연속 사용 가능 (스태미나 제한 있음)</td><td>특정 공격에만 적용 가능</td></tr>
+          <tr><th>전략적 활용</th><td>안정적인 생존을 위한 선택</td><td>높은 리스크 &amp; 높은 보상의 선택</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap rv" style="margin-top:14px">
+      ※ 회피는 안전하지만 소극적인 방어 옵션, 패링은 위험하지만 큰 보상을 제공하는 기술이라는 차이를 명확히 보여줄 수 있습니다.
+      명조는 이 두 축으로 <b style="color:var(--txt2)">일반 유저와 하드코어 유저를 하나의 전투 안에 동시에 수용</b>합니다.
+    </p>
+
+    <!-- ── 판정 범위 다이어그램 ─────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">2 · HITBOX</span>
+      <h3 class="h-md" style="margin:18px 0 14px">모든 손맛은 세 개의 범위에서 시작합니다</h3>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="figbox rv rv-d1">
+        <svg viewBox="0 0 460 300" role="img" aria-label="판정 범위 다이어그램">
+          <defs>
+            <radialGradient id="rg1"><stop offset="60%" stop-color="rgba(125,211,252,0)"/><stop offset="100%" stop-color="rgba(125,211,252,.22)"/></radialGradient>
+          </defs>
+          <circle cx="170" cy="150" r="112" fill="url(#rg1)" stroke="rgba(125,211,252,.45)" stroke-width="1.4" stroke-dasharray="6 6">
+            <animate attributeName="r" values="108;114;108" dur="3.4s" repeatCount="indefinite"/></circle>
+          <circle cx="170" cy="150" r="46" fill="rgba(255,84,112,.12)" stroke="rgba(255,84,112,.65)" stroke-width="1.6"/>
+          <circle cx="170" cy="150" r="15" fill="#fff"/>
+          <text x="170" y="185" text-anchor="middle" fill="#ff8fa3" font-size="11" font-family="ui-monospace,monospace">playerHitbox</text>
+          <text x="170" y="52" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="ui-monospace,monospace">playerDodgeRange</text>
+          <!-- enemy attack -->
+          <g>
+            <path d="M330 150 L430 108 L430 192 Z" fill="rgba(251,146,60,.2)" stroke="rgba(251,146,60,.7)" stroke-width="1.4">
+              <animateTransform attributeName="transform" type="translate" values="0 0;-72 0;0 0" dur="3.4s" repeatCount="indefinite"/></path>
+          </g>
+          <text x="380" y="212" text-anchor="middle" fill="#fdba74" font-size="11" font-family="ui-monospace,monospace">enemyAttackRange</text>
+          <text x="230" y="272" fill="#5d6880" font-size="10.5" font-family="ui-monospace,monospace">우선순위 : 회피 판정 &gt; 피격 판정</text>
+        </svg>
+        <p class="figcap">
+          <b style="color:var(--txt2)">피격 범위 판정</b> — 적의 공격 범위가 플레이어의 피격 범위(실제 캐릭터의 충돌 영역)와 겹치면 피격 판정이 발생하고,
+          피격 모션·체력 감소·넉백·경직이 발생합니다.<br><br>
+          <b style="color:var(--txt2)">회피 범위 판정</b> — 회피 범위 내에서 적의 공격 범위가 감지되면 <b style="color:var(--txt)">대시 키가 자동으로 회피 키로 전환</b>됩니다.
+          회피 상태에서는 모든 피격 판정이 무효화되며, 피격 판정보다 회피 판정의 우선순위가 높아 영역이 겹쳐도 회피가 우선 적용됩니다.<br><br>
+          <b style="color:var(--txt2)">타임 스케일 조정</b> — 회피 성공 순간 게임 전체 속도가 <b style="color:var(--txt)">0.5배</b>로 느려지며, 화면 잔상·블러 효과 UI를 제공합니다.
+        </p>
+      </div>
+
+      <div class="rv rv-d2" style="display:flex;flex-direction:column;gap:14px">
+        <div class="figbox">
+          <h4 class="h-sm" style="margin-bottom:16px">회피 발동 메커니즘 · 무적 프레임</h4>
+          <svg viewBox="0 0 460 132" role="img" aria-label="무적 프레임 타임라인">
+            <rect x="10" y="46" width="440" height="34" rx="8" fill="rgba(255,255,255,.05)"/>
+            <rect x="10" y="46" width="86" height="34" rx="8" fill="rgba(255,84,112,.22)"/>
+            <rect x="96" y="46" width="150" height="34" rx="0" fill="rgba(125,211,252,.34)"/>
+            <rect x="246" y="46" width="204" height="34" rx="0" fill="rgba(255,84,112,.22)"/>
+            <line x1="96" y1="34" x2="96" y2="92" stroke="#7dd3fc" stroke-width="1.4"/>
+            <line x1="246" y1="34" x2="246" y2="92" stroke="#7dd3fc" stroke-width="1.4"/>
+            <text x="53" y="67" text-anchor="middle" fill="#ff8fa3" font-size="10" font-family="ui-monospace,monospace">피격 가능</text>
+            <text x="171" y="67" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700">무적 상태</text>
+            <text x="348" y="67" text-anchor="middle" fill="#ff8fa3" font-size="10" font-family="ui-monospace,monospace">피격 가능</text>
+            <text x="96" y="26" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="ui-monospace,monospace">회피 성공</text>
+            <text x="252" y="26" fill="#7dd3fc" font-size="9.5" font-family="ui-monospace,monospace">애니메이션 종료 · 재사용 가능</text>
+            <text x="171" y="108" text-anchor="middle" fill="#5d6880" font-size="9.5" font-family="ui-monospace,monospace">무적 유지 시간 (모션 중 특정 구간에만 존재)</text>
+          </svg>
+          <p class="figcap">
+            회피 입력 시 일정 시간 동안 피격 판정이 제거되지만, <b style="color:var(--txt2)">회피 판정은 남아 있어</b> 환경 요소(장애물)나 지형과의 충돌 판정은 유지됩니다.
+            연속 회피는 스태미나를 소모해 제한적으로 수행되며, 일부 시스템에서는 회피 딜레이를 두어 무분별한 연속 회피를 방지합니다.
+          </p>
+        </div>
+
+        <div class="figbox">
+          <h4 class="h-sm" style="margin-bottom:14px">패링 범위의 생명주기</h4>
+          <svg viewBox="0 0 460 108" role="img" aria-label="패링 범위 타임라인">
+            <line x1="14" y1="62" x2="446" y2="62" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>
+            <rect x="120" y="46" width="96" height="32" rx="6" fill="rgba(255,255,255,.07)"/>
+            <rect x="216" y="46" width="86" height="32" rx="6" fill="rgba(251,146,60,.36)" stroke="#fb923c"/>
+            <circle cx="120" cy="62" r="5" fill="#fb923c"/><circle cx="216" cy="62" r="5" fill="#fb923c"/><circle cx="302" cy="62" r="5" fill="#64708a"/>
+            <text x="120" y="34" text-anchor="middle" fill="#fdba74" font-size="9" font-family="ui-monospace,monospace">스킬 시작</text>
+            <text x="168" y="98" text-anchor="middle" fill="#98a4bb" font-size="9" font-family="ui-monospace,monospace">패링 준비</text>
+            <text x="259" y="98" text-anchor="middle" fill="#fdba74" font-size="9" font-family="ui-monospace,monospace">패링 가능</text>
+            <text x="302" y="34" text-anchor="middle" fill="#64708a" font-size="9" font-family="ui-monospace,monospace">범위 제거</text>
+            <text x="392" y="98" text-anchor="middle" fill="#64708a" font-size="9" font-family="ui-monospace,monospace">스킬 발동</text>
+          </svg>
+          <p class="figcap">
+            패링은 보통 <b style="color:var(--txt2)">대시 시간이 포함된 패턴</b>에서 발생하며, 적의 공격 모션 중 특정 프레임에서 발동하도록 설계됩니다.
+            대시 시간 동안 플레이어는 회피할 수도 있지만, 정확한 타이밍에 패링을 시도하면 적의 공격을 효과적으로 무력화할 수 있습니다.
+            <b style="color:var(--txt2)">패링 성공 시 스킬 사용 자체가 취소됩니다.</b>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 경직 ────────────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">3 · STAGGER</span>
+      <h3 class="h-md" style="margin:18px 0 14px">몬스터 크기가 곧 경직 규칙입니다</h3>
+      <p class="lead">
+        경직도는 캐릭터가 피격당할 때 일정 시간 동안 행동이 제한되는 상태입니다.
+        각 공격에 <b style="color:var(--txt)">“피격 처리”와 “공격 강도”</b> 값을 부여하고 충돌 처리 시스템과 연동해 경직도가 누적되도록 설계합니다.
+        몬스터 쪽은 크기 등급에 따라 어떤 공격에 경직되는지가 달라집니다.
+      </p>
+    </div>
+
+    <div class="tblwrap rv rv-d1">
+      <table class="cmp cmp--plain" style="min-width:700px">
+        <thead><tr><th>몬스터 분류</th><th>일반 공격</th><th style="color:var(--txt3)">스킬 및 강공격</th><th style="color:var(--txt3)">공명 해방</th><th style="color:var(--ww)">그로기</th></tr></thead>
+        <tbody>
+          <tr><th>소형 · 경파급 <span style="color:var(--txt3);font-weight:500">1.2m</span></th>
+            <td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7;font-weight:700">경직 가능</td></tr>
+          <tr><th>인간형 · 노도급 <span style="color:var(--txt3);font-weight:500">1.8m</span></th>
+            <td style="color:var(--red)">경직 불가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7;font-weight:700">경직 가능</td></tr>
+          <tr><th>중형 · 거랑급 <span style="color:var(--txt3);font-weight:500">2.0 ~ 2.5m</span></th>
+            <td style="color:var(--red)">경직 불가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7">경직 가능</td><td style="color:#6ee7b7;font-weight:700">경직 가능</td></tr>
+          <tr><th>대형 · 해일급 <span style="color:var(--txt3);font-weight:500">4.6m</span></th>
+            <td style="color:var(--red)">경직 불가능</td><td style="color:var(--red)">경직 불가능</td><td style="color:var(--red)">경직 불가능</td><td style="color:#6ee7b7;font-weight:700">경직 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap rv" style="margin-top:14px">
+      대형 몬스터는 <b style="color:var(--ww)">오직 그로기 상태에서만 경직</b>됩니다. 즉 대형 보스전에서 패링은 선택이 아니라
+      <b style="color:var(--txt2)">유일한 주도권 확보 수단</b>이 됩니다. 크기 등급표 한 장이 보스전의 플레이 문법을 결정합니다.
+    </p>
+
+    <!-- ── 오토 타겟팅 ──────────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">4 · TARGETING</span>
+      <h3 class="h-md" style="margin:18px 0 14px">오토 타겟팅 · 우선순위 알고리즘</h3>
+      <p class="lead">
+        바라보는 방향에 있는 가까운 적을 우선 타겟팅하고, 우선순위의 적이 없다면 캐릭터가 보는 방향으로 공격합니다.
+        <b style="color:var(--txt)">아래 케이스 버튼을 눌러</b> 리스트가 어떻게 재정렬되는지 확인해 보세요.
+      </p>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="figbox rv rv-d1">
+        <div class="tg-ctl">
+          <button class="tab act" data-tg="0">Case 01 · 우선 범위 내 적이 벗어날 시</button>
+          <button class="tab" data-tg="1">Case 02 · 적이 끼어들었을 경우</button>
+        </div>
+        <svg viewBox="0 0 460 300" id="tgSvg" role="img" aria-label="오토 타겟팅 다이어그램">
+          <circle cx="150" cy="170" r="128" fill="rgba(125,211,252,.05)" stroke="rgba(125,211,252,.3)" stroke-width="1" stroke-dasharray="5 6"/>
+          <path d="M150 170 L288 62 A175 175 0 0 1 288 278 Z" fill="rgba(251,146,60,.1)" stroke="rgba(251,146,60,.42)" stroke-width="1"/>
+          <circle cx="150" cy="170" r="13" fill="#fff"/>
+          <text x="150" y="200" text-anchor="middle" fill="#98a4bb" font-size="10" font-family="ui-monospace,monospace">PLAYER</text>
+          <text x="150" y="30" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="ui-monospace,monospace">인식 범위</text>
+          <text x="330" y="170" text-anchor="middle" fill="#fdba74" font-size="10" font-family="ui-monospace,monospace">우선순위 범위</text>
+          <line x1="150" y1="170" x2="300" y2="170" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="3 4"/>
+          <g class="enemy" id="en1"><circle cx="240" cy="140" r="15" fill="rgba(255,84,112,.25)" stroke="#ff5470" stroke-width="1.6"/>
+            <text x="240" y="145" text-anchor="middle" fill="#ffc2cd" font-size="12" font-weight="700" font-family="ui-monospace,monospace">1</text></g>
+          <g class="enemy" id="en2"><circle cx="120" cy="70" r="15" fill="rgba(255,84,112,.16)" stroke="rgba(255,84,112,.6)" stroke-width="1.4"/>
+            <text x="120" y="75" text-anchor="middle" fill="#ffc2cd" font-size="12" font-weight="700" font-family="ui-monospace,monospace">2</text></g>
+          <g class="enemy" id="en3"><circle cx="70" cy="250" r="15" fill="rgba(255,84,112,.16)" stroke="rgba(255,84,112,.6)" stroke-width="1.4"/>
+            <text x="70" y="255" text-anchor="middle" fill="#ffc2cd" font-size="12" font-weight="700" font-family="ui-monospace,monospace">3</text></g>
+        </svg>
+        <div class="listbox"><span>LIST 데이터</span><i class="top" id="lb0">1</i><i id="lb1">2</i><i id="lb2">3</i></div>
+        <p class="figcap" id="tgCap">1순위: 우선순위 범위 내 가장 가까운 적 · 2순위: 우선순위 범위 내 존재하는 적 · 3순위: 인식 범위 내 가장 가까운 적</p>
+      </div>
+
+      <div class="rv rv-d2" style="display:flex;flex-direction:column;gap:14px">
+        <div class="figbox">
+          <h4 class="h-sm" style="margin-bottom:14px">타겟 유지 · 변경 조건</h4>
+          <ul class="mn" style="border:0;background:none;padding:0;--mc:var(--ww)">
+            <li>기본적으로 방향과 일치하는 가장 가까운 적을 우선 타겟팅하며, 일정 거리 내에서 유지된다</li>
+            <li>타겟팅된 적이 사망하거나 유효한 목표로 간주되지 않을 경우 자동으로 다른 적을 탐색해 전환</li>
+            <li>현재 타겟이 인식 범위를 벗어남 (거리가 멀어지거나 장애물에 의해 시야가 차단됨)</li>
+            <li>공격 시 캐릭터의 시선과 방향이 자동으로 타겟된 적을 향하도록 회전하여 공격이 이루어진다</li>
+          </ul>
+        </div>
+        <div class="figbox">
+          <h4 class="h-sm" style="margin-bottom:14px">공격 상태에 따른 조건</h4>
+          <div class="grid" style="gap:11px">
+            <div class="mn" style="--mc:#7dd3fc"><b>공격 중일 때</b>
+              <p>우선순위 범위 내에서 가장 가까운 적을 추격한다. 공격 중 더 가까이 들어온 적이 있다면 해당 적을 추격한다.</p></div>
+            <div class="mn" style="--mc:#7dd3fc"><b>공격 중이 아닐 때</b>
+              <p>기존 목표가 우선순위 범위를 벗어나면 다음 우선순위 범위 내의 적을 추격한다. 우선순위 범위 내 적이 없다면 인식 범위 내에서 가장 가까운 적을 추격한다.</p></div>
+          </div>
+        </div>
+        <div class="figbox">
+          <h4 class="h-sm" style="margin-bottom:14px">공격 범위 데이터 구조</h4>
+          <p class="small" style="font-size:12.5px;margin-bottom:14px">캐릭터마다 공격 애니메이션에 해당하는 공격 범위를 출력시키고, 애니메이션이 동작할 때 타이밍에 맞는 공격 범위가 활성화되는 방식</p>
+          <div class="pkt" style="--acc:var(--ww)">
+            <span style="background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3);color:#fdba74">Atk_ani_01 → Atk_Colider_01</span>
+            <span style="background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3);color:#fdba74">Atk_ani_02 → Atk_Colider_02</span>
+            <span style="background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3);color:#fdba74">Atk_ani_03 → Atk_Colider_03</span>
+            <span style="background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.3);color:#fdba74">Atk_ani_04 → Atk_Colider_04</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 전투 시스템 세분화 맵 ────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">5 · BREAKDOWN</span>
+      <h3 class="h-md" style="margin:18px 0 14px">전투 시스템 세분화 · 9개 프로세스</h3>
+      <p class="lead">
+        전투를 방어 / 피격 / 공격 / 태그 네 갈래로 나누고, 각 동작을 <b style="color:var(--txt)">정의 · 목표 · 프로세스 · 필요 변수</b>로 명세했습니다.
+        아래 항목을 눌러 확인해 보세요.
+      </p>
+    </div>
+
+    <div class="rv rv-d1">
+      <div class="tabs" id="wwTabs">
+        <button class="tab act" data-ww="0">대시</button><button class="tab" data-ww="1">회피</button>
+        <button class="tab" data-ww="2">패링</button><button class="tab" data-ww="3">피격</button>
+        <button class="tab" data-ww="4">공격</button><button class="tab" data-ww="5">쿨타임 공격</button>
+        <button class="tab" data-ww="6">게이지 공격</button><button class="tab" data-ww="7">협주 게이지</button>
+        <button class="tab" data-ww="8">변주 · 반주</button>
+      </div>
+      <div class="simbox" id="wwBody"></div>
+    </div>
+
+    <!-- ── 에코 & 딜사이클 ──────────────────────────── -->
+    <div class="sec-head rv" style="margin-top:clamp(52px,6.5vw,84px)">
+      <span class="eyebrow">6 · CYCLE</span>
+      <h3 class="h-md" style="margin:18px 0 14px">에코 스킬 3종과 딜 사이클</h3>
+      <p class="lead">
+        명조의 딜 사이클은 <b style="color:var(--txt)">두 명의 서포터가 최종 메인 딜러에게 버프를 집중적으로 몰아주어</b>
+        폭발적인 데미지를 넣는 구조입니다. 버프는 에코 스킬 · 공명 해방 · 공명 회로 · 변주 · 반주를 통해 캐릭터 전체에 적용됩니다.
+      </p>
+    </div>
+
+    <div class="mini rv rv-d1" style="margin-bottom:clamp(18px,2.4vw,26px)">
+      <div class="mn" style="--mc:var(--ww)"><b>변신형 에코</b>
+        <ul><li>특정 스킬 사용 시 캐릭터가 에코 형태로 변신, 기존 스킬 사용 불가 → 일반 공격이 에코 공격으로 변경</li>
+          <li>모든 공격 동작 완료 또는 지정 시간 초과 시 자동 복귀, 대시 버튼으로 즉시 취소 가능</li>
+          <li>변신 중 공격을 받으면 데미지는 입지만 <b style="color:var(--txt2)">경직 효과는 면역</b></li></ul></div>
+      <div class="mn" style="--mc:#7dd3fc"><b>지속성 에코</b>
+        <ul><li>에코 스킬 버튼을 길게 누르면 지속 공격 모드 실행, 변신 없이 에코 공격 사용</li>
+          <li>지속 공격 시 스태미나가 계속 소모됨</li>
+          <li>캐릭터 변경·스태미나 소진·경직 발생·공명 해방 사용·버튼에서 손을 뗄 경우 종료. <b style="color:var(--txt2)">피격과 경직에 취약</b></li></ul></div>
+      <div class="mn" style="--mc:#6ee7b7"><b>즉시발동형 에코</b>
+        <ul><li>스킬 사용 시 지정 범위 내 즉시 공격 발동, 약 1초의 짧은 모션 후 다른 조작 가능</li>
+          <li>공격 후 바로 이동·회피·스킬 사용 등 다른 행동 가능 → <b style="color:var(--txt2)">끊김 없는 전투 운영</b></li>
+          <li>공격 중에도 적의 공격을 받으면 데미지 및 경직 효과 발생</li></ul></div>
+    </div>
+
+    <div class="figbox rv rv-d2">
+      <div class="chart-hd"><div><h4>캐릭터 사이클 예시</h4>
+        <p>버프가 긴 서포터 → 버프가 짧은 서포터 → 메인 딜러</p></div>
+        <div class="legend">
+          <span><i style="background:linear-gradient(90deg,#93b8f5,#7ba3e8)"></i>온필드 기간</span>
+          <span><i style="background:linear-gradient(90deg,#7ee0a8,#5fcf90)"></i>변주 버프</span>
+          <span><i style="background:linear-gradient(90deg,#ffb385,#fb923c)"></i>최종 딜타임</span></div></div>
+      <div class="gantt" id="gantt">
+        <div class="grow"><span class="grow__k">버프가 긴 서포터<span>SUPPORT A</span></span>
+          <span class="gtrack"><i class="gseg gs-on" data-l="0" data-w="24">온필드</i><i class="gseg gs-buff" data-l="24" data-w="76">변주 버프 지속</i></span></div>
+        <div class="grow"><span class="grow__k">버프가 짧은 서포터<span>SUPPORT B</span></span>
+          <span class="gtrack"><i class="gseg gs-on" data-l="24" data-w="20">온필드</i><i class="gseg gs-buff" data-l="44" data-w="56">변주 버프</i></span></div>
+        <div class="grow"><span class="grow__k">메인 딜러<span>MAIN DPS</span></span>
+          <span class="gtrack"><i class="gseg gs-on" data-l="44" data-w="18">온필드</i><i class="gseg gs-dmg" data-l="62" data-w="38">최종 딜타임</i></span></div>
+      </div>
+      <div class="gaxis"><span>0s</span><span>캐릭터 교대 (변주 · 반주)</span><span>버프 중첩 구간</span><span>딜 윈도우</span></div>
+      <p class="figcap">
+        기본 공격과 스킬로 게이지를 축적한 후 강화 스킬을 발동하고, <b style="color:var(--txt2)">캐릭터 스왑으로 신속하게 스킬을 전환</b>하며
+        캐릭터의 순환 과정을 구현합니다. 파티 버프 효과와 연계하여 전투 효율을 극대화하는 방식입니다.
+        협주 게이지가 가득 차면 퇴장하는 캐릭터가 <b style="color:var(--txt2)">반주</b>로 다음 캐릭터에게 버프를 주고,
+        입장하는 캐릭터가 <b style="color:var(--txt2)">변주</b>로 피해와 버프를 동시에 발생시킵니다.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     INTERLUDE 4
+     ══════════════════════════════════════════════════════════ -->
+<section class="itl" style="--acc:var(--c2);--glow:rgba(243,198,94,.12)">
+  <div class="itl__in">
+    <span class="itl__k rv">CLOSING</span>
+    <h2 class="itl__big rv rv-d1">
+      게임은 숫자로 만들어지지만,<br><em>유저는 감정으로 떠납니다.</em>
+    </h2>
+    <p class="itl__p rv rv-d2">
+      세 편의 문서를 관통하는 문장은 하나였습니다.<br>
+      “내가 아끼는 캐릭터를 계속 쓸 수 있는가.”
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     CLOSE
+     ══════════════════════════════════════════════════════════ -->
+<section class="sec" id="close" data-nav="CLOSE" data-label="결론">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">METHOD</span>
+      <h2 class="h-lg">세 문서는 하나의 방법론입니다.</h2>
+      <p class="lead">
+        저는 아이디어에서 출발하지 않습니다. 구조에서 출발합니다.
+        분해해서 손잡이를 찾고, 계량해서 근거를 만들고, 그 위에 유저의 동기를 얹습니다.
+      </p>
+    </div>
+
+    <div class="bignums">
+      <div class="bn rv rv-d1" style="--nc:var(--gi)"><b>01</b><span>분해한다 · DECONSTRUCT</span>
+        <p>표로 소비되는 시스템을 변수·게이지·패킷 단위로 되돌립니다. 어디를 만져야 무엇이 바뀌는지 알기 위해서입니다. — 원신 원소 시스템, 명조 판정 체계</p></div>
+      <div class="bn rv rv-d2" style="--nc:var(--ww)"><b>02</b><span>계량한다 · QUANTIFY</span>
+        <p>“재미있다”를 리스크·리워드·프레임·감쇠율로 번역합니다. 감각을 근거로 바꾸면 설득할 수 있고, 조정할 수 있습니다. — 회피 vs 패링, 경직 등급</p></div>
+      <div class="bn rv rv-d3" style="--nc:var(--hsr)"><b>03</b><span>재설계한다 · REDESIGN</span>
+        <p>구조를 알면 최소한의 개입으로 문제를 풉니다. 성능을 올리는 대신 사용처를 만들고, 계산식을 바꾸는 대신 합연산 디버프를 얹습니다. — 격전 회랑, 제8원소</p></div>
+    </div>
+
+    <div class="grid g2 rv" style="margin-top:clamp(28px,3.4vw,44px);align-items:stretch">
+      <div class="card" style="--acc:var(--c2);background:linear-gradient(160deg,rgba(243,198,94,.09),rgba(255,255,255,.02))">
+        <span class="card__tag">제가 기획할 때 지키는 것</span>
+        <div class="grid" style="gap:16px;margin-top:6px">
+          <div><b style="font-size:14px;display:block;margin-bottom:6px">① 문제는 유저의 말에서, 근거는 데이터에서 찾는다</b>
+            <p class="small" style="font-size:12.5px">VOC로 문제를 정의하고 매출·사용률·시장 규모로 검증합니다. 둘 중 하나만 있으면 기획이 아니라 의견입니다.</p></div>
+          <div><b style="font-size:14px;display:block;margin-bottom:6px">② 개발 비용이 낮은 해법을 먼저 찾는다</b>
+            <p class="small" style="font-size:12.5px">명예 보상, 사용 횟수 제한, 합연산 디버프 — 모두 <b style="color:var(--txt2)">기존 자산과 계산식을 재활용</b>하는 설계입니다. 지속 가능해야 라이브 콘텐츠입니다.</p></div>
+          <div><b style="font-size:14px;display:block;margin-bottom:6px">③ 성공 기준을 미리 숫자로 적는다</b>
+            <p class="small" style="font-size:12.5px">참여율 35%, 리더보드 잔류율 50%, 선택 점유율 30%, BM 기여율 10%. 틀릴 수 있지만, 틀렸다는 걸 알 수 있게 만듭니다.</p></div>
+          <div><b style="font-size:14px;display:block;margin-bottom:6px">④ 만들어서 확인한다</b>
+            <p class="small" style="font-size:12.5px">원소 반응 규칙은 문서로 끝내지 않고 시뮬레이터로 구현해 검증했습니다. 돌아가지 않는 규칙은 규칙이 아닙니다.</p></div>
+        </div>
+      </div>
+
+      <div class="card" style="--acc:var(--c1);display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="card__tag">FINAL</span>
+          <blockquote class="quote" style="margin-top:6px">
+            수집형 RPG에서 파워 인플레이션은 막을 수 없습니다.<br>
+            제가 설계하려는 것은 <em style="font-style:normal;color:var(--c1)">인플레이션이 없는 게임</em>이 아니라,
+            <em style="font-style:normal;color:var(--c2)">인플레이션 속에서도 내 캐릭터가 쓸모 있는 게임</em>입니다.
+          </blockquote>
+        </div>
+        <div style="margin-top:32px">
+          <p class="small" style="font-size:13.5px;color:var(--txt2);line-height:1.85;margin-bottom:26px">
+            세 편의 문서는 각각 콘텐츠 기획서, 시스템 역기획서, 전투 역기획서입니다.
+            하지만 저에게는 <b style="color:var(--txt)">같은 문제를 다른 층위에서 푼 세 번의 시도</b>였습니다.
+            아래층을 알기 때문에 위층을 설계할 수 있었고, 위층을 만들고 싶었기 때문에 아래층을 분해했습니다.
+          </p>
+          <p class="mono" style="color:var(--txt3);letter-spacing:.18em">끝까지 봐주셔서 감사합니다.</p>
+          <p style="font-size:17px;font-weight:750;margin-top:10px">성장하는 기획자로 나아가겠습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="rv">
+        <p class="mono" style="color:var(--c1);letter-spacing:.22em;margin-bottom:18px">PORTFOLIO · GAME DESIGN</p>
+        <h3 class="h-lg" style="margin-bottom:20px">홍요석</h3>
+        <p class="lead" style="font-size:15px;margin-bottom:28px">
+          게임 시스템 / 콘텐츠 기획<br>
+          붕괴: 스타레일 신규 콘텐츠 기획서 · 원신 원소 시스템 역기획서 · 명조 전투 시스템 역기획서
+        </p>
+        <div class="hero__meta" style="justify-content:flex-start;margin:0">
+          <a class="chip" href="https://github.com/SeokYi16/Genshin_Elemntal_Reaction" target="_blank" rel="noopener"
+             style="text-decoration:none">원소 반응 시뮬레이터 <b>GitHub ↗</b></a>
+        </div>
+        <div class="notice" style="margin-top:28px;max-width:62ch">
+          <b>문서 작성 기준.</b> 본 포트폴리오의 모든 수치와 서술은 게임사 내부 데이터가 아닌
+          유저 피드백·공개 시장 자료(센서타워)·직접 플레이 경험을 기반으로 작성된 <b>개인 학습용 분석 문서</b>입니다.
+          게임명·콘텐츠명 등 각 IP의 권리는 해당 개발사에 있습니다.
+        </div>
+      </div>
+
+      <div class="rv rv-d2">
+        <div class="reflist">
+          <div><h6>전투 메타 분석</h6>
+            <a href="https://www.youtube.com/@MonkeyMagic" target="_blank" rel="noopener">캐릭터 메타 변화 · YouTube @MonkeyMagic</a>
+            <a href="https://genshin.aza.gg/abyss?hl=ko" target="_blank" rel="noopener">원신 상위 콘텐츠 픽률 · genshin.aza.gg</a>
+            <a href="https://genshin.aspirine.su/#" target="_blank" rel="noopener">캐릭터 기본 데미지 시뮬레이션 · aspirine.su</a></div>
+          <div><h6>원소 시스템</h6>
+            <a href="https://travous.tistory.com/289" target="_blank" rel="noopener">원소 반응 이미지 · travous.tistory.com</a>
+            <a href="https://arca.live/b/genshin/35829498" target="_blank" rel="noopener">원소 내부 게이지 반응 설계 · arca.live</a></div>
+          <div><h6>데미지 공식</h6>
+            <a href="https://genshin-impact.fandom.com/wiki/Damage" target="_blank" rel="noopener">Genshin Impact Wiki · Damage</a>
+            <a href="https://arca.live/b/genshin/59146063" target="_blank" rel="noopener">원신 데미지 공식 · arca.live</a></div>
+          <div><h6>성장 시스템</h6>
+            <a href="https://genshin-impact.fandom.com/wiki/Elemental_Reaction/Level_Scaling" target="_blank" rel="noopener">레벨을 통한 계수 변화 · Level Scaling</a></div>
+          <div><h6>게임 개요</h6>
+            <a href="https://opencritic.com/game/10217/genshin-impact" target="_blank" rel="noopener">평가 자료 · OpenCritic</a>
+            <p>붕괴: 스타레일 매출 · 시장 자료 — Sensor Tower</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot__bot">
+      <span>© 2025 홍요석 · Game Design Portfolio</span>
+      <span class="mono">DECONSTRUCT → QUANTIFY → REDESIGN</span>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+const $  = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ═══════════════ 1. REVEAL ═══════════════ */
+const revIO = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revIO.unobserve(e.target); } });
+},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.rv-l,.rv-s,.tlitem').forEach(el=>revIO.observe(el));
+
+/* one-shot "when visible" helper */
+function onView(el,fn,th){
+  if(!el) return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fn();io.disconnect();}})},{threshold:th||.3});
+  io.observe(el);
+}
+
+/* ═══════════════ 2. COUNTERS ═══════════════ */
+function countTo(el,to,dur,suffix){
+  if(RM){ el.textContent = to + (suffix||''); return; }
+  const t0=performance.now();
+  (function step(t){
+    const k=clamp((t-t0)/dur,0,1), e=1-Math.pow(1-k,3);
+    el.textContent = Math.round(to*e) + (suffix||'');
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+$$('[data-count]').forEach(el=>onView(el,()=>countTo(el,+el.dataset.count,1500,el.dataset.suffix||'')));
+
+/* ═══════════════ 3. CHROME ═══════════════ */
+const prog=$('#prog'), topbar=$('#topbar'), rail=$('#rail');
+const secs = $$('[data-nav]');
+secs.forEach(s=>{
+  const b=document.createElement('button');
+  b.innerHTML='<i></i><span>'+s.dataset.nav+'</span>';
+  b.addEventListener('click',()=>s.scrollIntoView({behavior:RM?'auto':'smooth'}));
+  rail.appendChild(b);
+});
+const railBtns=$$('button',rail), navLinks=$$('#tnav a');
+let ticking=false;
+function onScroll(){
+  const st=window.scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?(st/h)*100:0)+'%';
+  const past = st > innerHeight*.62;
+  topbar.classList.toggle('on',past); rail.classList.toggle('on',past);
+  let idx=-1;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top <= innerHeight*.42) idx=i; });
+  railBtns.forEach((b,i)=>b.classList.toggle('act',i===idx));
+  navLinks.forEach((a,i)=>a.classList.toggle('act',i===idx));
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+onScroll();
+$$('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
+  const t=$(b.dataset.jump); if(t) t.scrollIntoView({behavior:RM?'auto':'smooth'});
+}));
+
+/* ═══════════════ 4. HERO ═══════════════ */
+/* 4-1 starfield */
+(function(){
+  const cv=$('#stars'); if(!cv) return;
+  const ctx=cv.getContext('2d'); let w,h,stars=[],raf;
+  function size(){ w=cv.width=cv.offsetWidth*devicePixelRatio; h=cv.height=cv.offsetHeight*devicePixelRatio;
+    stars=[]; const n=Math.min(190,Math.round(w*h/26000));
+    for(let i=0;i<n;i++) stars.push({x:Math.random()*w,y:Math.random()*h,
+      r:Math.random()*1.5*devicePixelRatio+.35,a:Math.random()*.7+.15,s:Math.random()*.016+.004,
+      v:(Math.random()*.14+.03)*devicePixelRatio});
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      s.y-=s.v; if(s.y< -4) s.y=h+4;
+      const a=s.a*(.55+.45*Math.sin(t*s.s));
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283);
+      ctx.fillStyle='rgba(190,225,255,'+a.toFixed(3)+')'; ctx.fill();
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize',size,{passive:true});
+  if(!RM) raf=requestAnimationFrame(draw); else { size(); ctx.clearRect(0,0,w,h);
+    stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fillStyle='rgba(190,225,255,.4)';ctx.fill();}); }
+  const heroEl=$('#hero');
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(RM) return;
+    if(e.isIntersecting){ if(!raf) raf=requestAnimationFrame(draw); }
+    else { cancelAnimationFrame(raf); raf=null; }
+  })).observe(heroEl);
+})();
+
+/* 4-2 opening sequence */
+(function(){
+  const N=86, USED=8;
+  const field=$('#dots'), a1=$('#act1'), a2=$('#act2'), a3=$('#act3'),
+        cue=$('#cue'), skip=$('#skipBtn'), cnt86=$('#cnt86'), cnt8=$('#cnt8');
+  if(!field) return;
+  field.style.gridTemplateColumns='repeat('+(innerWidth<560?11:16)+',1fr)';
+  const nodes=[];
+  for(let i=0;i<N;i++){ const d=document.createElement('i'); field.appendChild(d); nodes.push(d); }
+  /* 실제로 기용되는 8명의 위치 (분산 배치) */
+  const KEEP=new Set([4,13,21,30,39,48,57,66]);
+  let timers=[], done=false;
+  const T=(fn,ms)=>timers.push(setTimeout(fn,ms));
+
+  function finish(){
+    if(done) return; done=true; timers.forEach(clearTimeout); timers=[];
+    a1.hidden=true; a2.hidden=true; a3.hidden=false;
+    field.style.transition='opacity .7s,transform .7s';
+    field.style.opacity='0'; field.style.transform='scale(.9)';
+    T(()=>{ field.style.display='none'; },700);
+    cue.classList.add('on'); skip.classList.add('gone');
+  }
+  skip.addEventListener('click',finish);
+
+  function run(){
+    if(RM){ nodes.forEach(d=>d.classList.add('on')); finish(); return; }
+    nodes.forEach((d,i)=>T(()=>d.classList.add('on'), 260 + i*12));
+    countTo(cnt86,N,1600,'');
+    /* act1 → act2 : 78개가 꺼지고 8개만 남는다 */
+    T(()=>{
+      a1.hidden=true; a2.hidden=false;
+      cnt8.textContent='86'; countTo(cnt8,USED,1500,'');
+      nodes.forEach((d,i)=>T(()=>d.classList.add(KEEP.has(i)?'keep':'off'), i*9));
+    },2600);
+    T(finish,6600);
+  }
+  run();
+})();
+
+/* ═══════════════ 5. CASE 01 ═══════════════ */
+/* 5-1 TAM/SAM/SOM */
+onView($('#tsmBox'),()=>{ $$('#tsmBox .tsm__bar').forEach((b,i)=>
+  setTimeout(()=>b.style.width=b.dataset.w+'%', i*180)); },.25);
+
+/* 5-2 revenue bars */
+onView($('#revBox'),()=>{ $$('#revBars .bar').forEach((b,i)=>setTimeout(()=>{
+  b.classList.add('in'); $('.bar__col',b).style.height=b.dataset.h+'%'; },i*220)); },.25);
+
+/* 5-3 inflation loop */
+(function(){
+  const loop=$('#loop'); if(!loop) return; const ns=$$('.loop__n',loop);
+  let i=0,timer=null;
+  function tick(){ ns.forEach((n,k)=>n.classList.toggle('act',k===i)); i=(i+1)%ns.length; }
+  onView(loop,()=>{ tick(); if(!RM) timer=setInterval(tick,1500); },.3);
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(RM) return;
+    if(!e.isIntersecting && timer){ clearInterval(timer); timer=null; }
+    else if(e.isIntersecting && !timer){ timer=setInterval(tick,1500); }
+  })).observe(loop);
+})();
+
+/* 5-4 character grid 86 → 8 */
+(function(){
+  const g=$('#cgGrid'); if(!g) return;
+  const N=86, DEALER=56, SUPPORT=83;   /* 문서 기재: 딜러 56 · 서포터 27 (합 83) */
+  const used=new Set([4,13,22,31,44,55,68,79]);   /* 실제 기용 8명 → 미사용 78명 = 90.7% */
+  for(let i=0;i<N;i++){
+    const d=document.createElement('i');
+    d.style.setProperty('--i',i);
+    d.dataset.r = i<DEALER ? 'd' : (i<SUPPORT ? 's' : 'o');
+    g.appendChild(d);
+  }
+  const items=$$('i',g);
+  onView($('#cgBox'),()=>{
+    g.classList.add('lit');
+    setTimeout(()=>{
+      items.forEach((el,i)=>el.classList.add(used.has(i)?'use':'dim'));
+      g.classList.add('done');
+    },RM?0:1900);
+  },.25);
+})();
+
+/* 5-5 generic tab helper */
+function bindTabs(wrapSel,attr,paneAttr,cb){
+  const w=$(wrapSel); if(!w) return;
+  const btns=$$('button',w);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('act')); b.classList.add('act');
+    const v=b.dataset[attr];
+    if(paneAttr) $$('[data-'+paneAttr+']').forEach(p=>p.classList.toggle('act',p.dataset[paneAttr]===v));
+    if(cb) cb(+v,b);
+  }));
+}
+bindTabs('#asTabs','as','asp');
+
+/* 5-6 rules + pinned "problem solved" */
+const RULE_PIN=[
+  {p:'보상 획득만을 위한 1회성 주기 콘텐츠',s:'제한 턴 · 점수제 · 재도전 구조로 “한 번 깨고 끝”을 “계속 갱신하고 싶은 기록”으로 바꿉니다.'},
+  {p:'보유 캐릭터의 82~91%가 미사용',s:'딜러 1회 / 서포터 2회 사용 제한. 파티 수만큼 캐릭터가 강제로 필요해지므로 캐릭터 풀이 자동으로 넓어집니다.'},
+  {p:'구 캐릭터의 성능 격차 (AS 딜레마)',s:'성능 수치를 올리지 않고 시즌 전용 버프로만 가치를 부여합니다. 신규 캐릭터의 판매 가치를 훼손하지 않습니다.'},
+  {p:'2주 단위의 짧은 콘텐츠 소비 주기',s:'6주 시즌 + 기록 저장. 한 번에 못 깨도 조합을 바꿔가며 계속 도전할 수 있어 리텐션이 시즌 전체로 늘어납니다.'},
+  {p:'뉴비의 진입 장벽과 상대적 박탈감',s:'체험 캐릭터로 저점을 보장하고, 대여로 올드 유저의 육성 결과가 남에게 쓰이는 과시·소통 창구를 만듭니다.'}
+];
+function renderPin(i){
+  const box=$('#rulePin'); if(!box) return;
+  const d=RULE_PIN[i];
+  box.innerHTML =
+   '<div style="padding:16px 18px;border-radius:11px;background:rgba(255,84,112,.09);border:1px solid rgba(255,84,112,.25)">'+
+   '<b style="font-size:11px;font-family:var(--mono);letter-spacing:.14em;color:#ff8fa3">PROBLEM</b>'+
+   '<p style="font-size:13.5px;font-weight:700;margin-top:8px;line-height:1.6">'+d.p+'</p></div>'+
+   '<div style="text-align:center;color:var(--txt3);font-size:17px">↓</div>'+
+   '<div style="padding:16px 18px;border-radius:11px;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.3)">'+
+   '<b style="font-size:11px;font-family:var(--mono);letter-spacing:.14em;color:#6ee7b7">SOLVED BY THIS RULE</b>'+
+   '<p style="font-size:13px;margin-top:8px;line-height:1.72;color:var(--txt2)">'+d.s+'</p></div>';
+}
+bindTabs('#ruleTabs','rule','rulep',renderPin); renderPin(0);
+
+/* 5-7 difficulty curve */
+(function(){
+  const svg=$('#diffSvg'), list=$('#segList'); if(!svg||!list) return;
+  const btns=$$('.seg-btn',list); let touched=false;
+  function set(i){
+    btns.forEach((b,k)=>b.classList.toggle('act',k===i));
+    svg.classList.add('hov');
+    $$('.seg',svg).forEach((s,k)=>s.classList.toggle('on',k===i));
+    $$('.band',svg).forEach((s,k)=>s.classList.toggle('on',k===i));
+  }
+  btns.forEach((b,i)=>{
+    b.addEventListener('click',()=>{touched=true;set(i)});
+    b.addEventListener('mouseenter',()=>{touched=true;set(i)});
+  });
+  onView(svg,()=>{
+    const line=$('#diffLine'), area=$('#diffArea');
+    const L=line.getTotalLength();
+    line.style.strokeDasharray=L; line.style.strokeDashoffset=RM?0:L;
+    if(!RM){ line.getBoundingClientRect(); line.style.transition='stroke-dashoffset 1.9s cubic-bezier(.22,.68,.31,1)';
+      line.style.strokeDashoffset=0; }
+    setTimeout(()=>{ area.style.transition='opacity .9s'; area.style.opacity=1; if(!touched) set(0); },RM?0:900);
+  },.25);
+})();
+
+/* 5-8 compare table rows */
+$$('#cmpTbl tbody tr, #wwTbl tbody tr').forEach((tr,i)=>{
+  onView(tr,()=>setTimeout(()=>tr.classList.add('in'),i*70),.05);
+});
+
+/* 5-9 KPI rings */
+onView($('#kpiBox'),()=>{
+  $$('#kpiBox .fgc').forEach((c,i)=>{
+    const r=50, C=2*Math.PI*r, p=+c.dataset.p;
+    c.style.strokeDasharray=C; c.style.strokeDashoffset=C;
+    setTimeout(()=>c.style.strokeDashoffset=C*(1-p/100), 120+i*160);
+  });
+},.3);
+
+/* 5-10 simple gauge fills */
+$$('[data-fill]').forEach(el=>onView(el.closest('.chartbox')||el,()=>{
+  setTimeout(()=>el.style.width=el.dataset.fill+'%',180);
+},.3));
+
+/* ═══════════════ 6. CASE 02 — ELEMENT SIM ═══════════════ */
+const ELS=[
+ {k:'pyro',n:'불',c:'#ff6b4a'},{k:'hydro',n:'물',c:'#4aa8ff'},{k:'cryo',n:'얼음',c:'#7fe3f0'},
+ {k:'anemo',n:'바람',c:'#5fd5b0'},{k:'geo',n:'바위',c:'#f0b23c'},{k:'electro',n:'번개',c:'#b06cf0'},
+ {k:'dendro',n:'풀',c:'#7ec850'}
+];
+const NOAURA=new Set([3,4]);                     /* 바람 · 바위 = 우선 부착 X */
+const A={n:'없음',t:'non'};
+const M=[
+ [A,{n:'증발',m:'2.0X',t:'amp'},{n:'융해',m:'1.5X',t:'amp'},{n:'확산',t:'swi'},{n:'결정',t:'cry'},{n:'과부화',t:'tra'},{n:'연소',t:'tra'}],
+ [{n:'증발',m:'1.5X',t:'amp'},A,{n:'빙결',t:'tra'},{n:'확산',t:'swi'},{n:'결정',t:'cry'},{n:'감전',t:'tra'},{n:'개화',t:'tra'}],
+ [{n:'융해',m:'2.0X',t:'amp'},{n:'빙결',t:'tra'},A,{n:'확산',t:'swi'},{n:'결정',t:'cry'},{n:'초전도',t:'tra'},A],
+ [null,null,null,null,null,null,null],
+ [null,null,null,null,null,null,null],
+ [{n:'과부화',t:'tra'},{n:'감전',t:'tra'},{n:'초전도',t:'tra'},{n:'확산',t:'swi'},{n:'결정',t:'cry'},A,{n:'활성',t:'qui'}],
+ [{n:'연소',t:'tra'},{n:'개화',t:'tra'},A,A,A,{n:'활성',t:'qui'},A]
+];
+const TKIND={amp:['증폭','r-amp','#8df0dc'],tra:['격변','r-tra','#b7aeff'],swi:['확산','r-swi','#8fe6c2'],
+             cry:['결정화','r-cry','#f5d38a'],qui:['격화','r-qui','#c8ee7a'],non:['반응 없음','r-non','#5d6880']};
+const THIRD=new Set(['빙결','개화','활성','연소','감전']);
+const PW=[{n:'약',u:'1A',units:1,rate:1/9.5},{n:'중',u:'2B',units:2,rate:2/6.0},{n:'강',u:'4C',units:4,rate:4/4.25}];
+
+(function(){
+  const elRow=$('#elRow'); if(!elRow) return;
+  /* build element buttons */
+  ELS.forEach((e,i)=>{
+    const b=document.createElement('button');
+    b.className='el'+(NOAURA.has(i)?' no':''); b.style.setProperty('--ec',e.c);
+    b.innerHTML='<span class="el__d"></span><span class="el__n">'+e.n+'</span>';
+    b.addEventListener('click',()=>attach(i));
+    elRow.appendChild(b);
+  });
+  /* build matrix */
+  const mtx=$('#mtx');
+  if(mtx){
+    let html='<thead><tr><th style="font-size:9px">Aura＼Trig</th>';
+    ELS.forEach(e=>html+='<th style="color:'+e.c+'">'+e.n+'</th>');
+    html+='</tr></thead><tbody>';
+    M.forEach((row,a)=>{
+      html+='<tr data-a="'+a+'"><th style="color:'+ELS[a].c+'">'+ELS[a].n+'</th>';
+      row.forEach((c,t)=>{
+        if(c===null) html+='<td class="r-nop" data-a="'+a+'" data-t="'+t+'">우선 부착 X</td>';
+        else html+='<td class="'+TKIND[c.t][1]+'" data-a="'+a+'" data-t="'+t+'">'+c.n+(c.m?'<br><b style="font-size:9.5px;opacity:.85">'+c.m+'</b>':'')+'</td>';
+      });
+      html+='</tr>';
+    });
+    mtx.innerHTML=html+'</tbody>';
+    $$('td',mtx).forEach(td=>{
+      td.addEventListener('mouseenter',()=>hiCell(+td.dataset.a,+td.dataset.t));
+    });
+    mtx.addEventListener('mouseleave',()=>hiCell(state.aura?state.aura.el:-1, state.trig?state.trig.el:-1));
+  }
+  function hiCell(a,t){
+    $$('#mtx td').forEach(td=>td.classList.remove('hi','colhi'));
+    $$('#mtx tr').forEach(tr=>tr.classList.remove('rowhi'));
+    if(a<0||t<0||a===undefined||t===undefined) return;
+    const tr=$('#mtx tr[data-a="'+a+'"]'); if(tr) tr.classList.add('rowhi');
+    $$('#mtx td[data-t="'+t+'"]').forEach(td=>td.classList.add('colhi'));
+    const cell=$('#mtx td[data-a="'+a+'"][data-t="'+t+'"]'); if(cell) cell.classList.add('hi');
+  }
+
+  /* state */
+  let power=0;
+  const state={aura:null,trig:null,third:null};
+  const log=$('#simLog');
+  function L(s,em){ if(!log) return;
+    log.insertAdjacentHTML('afterbegin','<div>'+(em?'<b>':'')+s+(em?'</b>':'')+'</div>');
+    while(log.children.length>28) log.lastChild.remove(); }
+
+  $$('#pwrRow button').forEach(b=>b.addEventListener('click',()=>{
+    $$('#pwrRow button').forEach(x=>x.classList.remove('act')); b.classList.add('act'); power=+b.dataset.p;
+  }));
+
+  function mk(el,pw,isAura){
+    const p=PW[pw]; const units=p.units*(isAura?0.8:1);
+    return {el:el,units:units,init:units,rate:p.rate,pw:pw};
+  }
+  const RATEN=['A','B','C'];
+  function dur(o){ return o.units/o.rate; }
+
+  function attach(i){
+    const e=ELS[i], p=PW[power];
+    if(NOAURA.has(i)){
+      if(!state.aura){ L(e.n+' — 우선 부착 불가. 부착된 원소가 없어 반응하지 않습니다.'); flash(); return; }
+      react(state.aura.el,i,true); return;
+    }
+    if(!state.aura){
+      state.aura=mk(i,power,true);
+      L('Aura ← '+e.n+' ('+p.u+') · 우선 부착 20% 감소 → '+dur(state.aura).toFixed(2)+'초',1);
+      draw(); return;
+    }
+    if(state.aura.el===i && !state.trig){
+      /* 같은 원소 중첩 */
+      const nu=p.units;
+      if(nu>state.aura.units){
+        state.aura.units=nu; state.aura.init=nu;
+        L('중첩 · Trigger 강도가 더 큼 → '+nu+RATEN[state.aura.pw]+' (Aura 감쇠율 유지, '+dur(state.aura).toFixed(1)+'초)',1);
+      } else {
+        L('중첩 · Aura 강도가 크거나 같음 → 기존 값 유지 ('+state.aura.units.toFixed(1)+RATEN[state.aura.pw]+')');
+      }
+      draw(); return;
+    }
+    if(!state.trig){
+      state.trig=mk(i,power,false);
+      L('Trigger ← '+e.n+' ('+p.u+') · '+dur(state.trig).toFixed(2)+'초');
+      react(state.aura.el,i,false); return;
+    }
+    /* 3중 반응 */
+    const r1=M[state.aura.el] && M[state.aura.el][i];
+    if(r1 && r1.t!=='non'){ L('3중 반응 · Aura('+ELS[state.aura.el].n+') + '+e.n,1); react(state.aura.el,i,false); return; }
+    const r2=M[state.trig.el] && M[state.trig.el][i];
+    if(r2 && r2.t!=='non'){ L('3중 반응 · Trigger('+ELS[state.trig.el].n+') + '+e.n,1);
+      const keep=state.aura; state.aura=state.trig; react(state.aura.el,i,false); state.aura=state.aura||keep; return; }
+    L('세 원소 모두 반응하지 않습니다.'); flash();
+  }
+
+  function react(a,t,isSwirl){
+    const c = M[a] ? M[a][t] : null;
+    const res=$('#simResult');
+    if(!c || c.t==='non'){
+      show('반응 없음','non','두 원소가 부착되어 있지만 해당하는 원소 반응이 없습니다. 다른 원소를 추가로 부착하면 3중 반응이 발생합니다.');
+      L('반응 없음 · '+ELS[a].n+' + '+ELS[t].n); draw(); return;
+    }
+    const kind=TKIND[c.t];
+    let msg='';
+    if(c.t==='amp'){
+      msg='증폭 반응. 데미지 계산식의 「원소 반응 계수」에 '+c.m+' 배율이 곱해집니다. Trigger 원소가 소모되고 Aura 게이지가 감소합니다.';
+      if(state.trig) state.trig=null;
+      state.aura.units=Math.max(0,state.aura.units-PW[power].units*0.5);
+      if(state.aura.units<=0.01) state.aura=null;
+    } else if(c.t==='swi'){
+      msg='확산. 우선 부착이 불가능하며, 부착된 원소를 주변으로 재반응시킵니다. 부착 원소는 제거됩니다.';
+      state.aura=null; state.trig=null;
+    } else if(c.t==='cry'){
+      msg='결정화. 우선 부착이 불가능하며, 부착된 원소에 해당되는 보호막(결정)을 획득합니다.';
+      state.aura=null; state.trig=null;
+    } else {
+      msg='격변 / 격화 반응. 데미지가 캐릭터의 레벨과 원소 마스터리에 의해서만 영향을 받습니다. 두 원소가 모두 소모됩니다.';
+      state.aura=null; state.trig=null;
+    }
+    if(THIRD.has(c.n)) state.third={n:c.n,units:1,init:1,rate:1/8};
+    show(c.n+(c.m?' '+c.m:''),c.t,msg);
+    L('▶ '+c.n+(c.m?' ('+c.m+')':'')+' — '+kind[0],1);
+    hiCell(a,t); draw();
+  }
+
+  function show(title,t,desc){
+    const kind=TKIND[t]||TKIND.non, res=$('#simResult');
+    res.innerHTML='<span class="rk '+kind[1]+'">'+kind[0]+'</span>'+
+      '<b style="color:'+kind[2]+'">'+title+'</b><p>'+desc+'</p>';
+    if(!RM){ res.animate([{transform:'scale(.97)',opacity:.5},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'}); }
+  }
+  function flash(){ const r=$('#simResult'); if(!RM&&r) r.classList.add('shake'), setTimeout(()=>r.classList.remove('shake'),340); }
+
+  function draw(){
+    slot('aura',state.aura); slot('trig',state.trig);
+    const td=$('#thirdD'), tv=$('#thirdV'), tg=$('#thirdG i');
+    if(state.third){ td.style.background='#8b7cff'; td.style.setProperty('--sc','#8b7cff'); td.classList.add('on');
+      tv.textContent=state.third.n; tg.style.background='#8b7cff';
+      tg.style.width=(state.third.units/state.third.init*100)+'%'; }
+    else { td.style.background='#1b2333'; td.classList.remove('on'); tv.textContent='—'; tg.style.width='0%'; }
+    hiCell(state.aura?state.aura.el:-1,state.trig?state.trig.el:-1);
+  }
+  function slot(key,o){
+    const d=$('#'+key+'D'), v=$('#'+key+'V'), g=$('#'+key+'G i'), wrap=$('#'+key+'G');
+    if(o){ const c=ELS[o.el].c;
+      d.style.background=c; d.style.setProperty('--sc',c); d.classList.add('on');
+      wrap.style.setProperty('--sc',c); g.style.background=c;
+      v.textContent=ELS[o.el].n+' · '+o.units.toFixed(1)+RATEN[o.pw]+' · '+dur(o).toFixed(1)+'s';
+      g.style.width=clamp(o.units/o.init*100,0,100)+'%';
+    } else { d.style.background='#1b2333'; d.classList.remove('on'); v.textContent='—'; g.style.width='0%'; }
+  }
+
+  /* decay loop */
+  let last=performance.now(), running=false;
+  function loop(t){
+    const dt=Math.min((t-last)/1000,.12); last=t;
+    let ch=false;
+    ['aura','trig'].forEach(k=>{ const o=state[k]; if(o){ o.units-=o.rate*dt; ch=true;
+      if(o.units<=0){ state[k]=null; L(ELS[o.el].n+' 원소 제거 (시간 경과)'); } } });
+    if(state.third){ state.third.units-=state.third.rate*dt; ch=true;
+      if(state.third.units<=0){ L('제3 게이지 '+state.third.n+' 종료'); state.third=null; } }
+    if(ch) draw();
+    if(running) requestAnimationFrame(loop);
+  }
+  const simBox=$('#elRow').closest('.simbox');
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !running){ running=true; last=performance.now(); requestAnimationFrame(loop); }
+    else if(!e.isIntersecting) running=false;
+  }),{threshold:.05}).observe(simBox);
+
+  $('#simReset').addEventListener('click',()=>{
+    state.aura=null;state.trig=null;state.third=null; draw();
+    show('원소를 부착해 주세요','non','바람·바위는 우선 부착이 불가능해 Aura가 될 수 없습니다. 이미 부착된 원소를 재반응(확산)시키거나 보호막(결정화)을 만듭니다.');
+    if(log) log.innerHTML='';
+  });
+  draw();
+})();
+
+/* ═══════════════ 7. CASE 02 — PIPELINE ═══════════════ */
+const PIPE=[
+ {t:'원소 부착 (Elemental Application)',
+  def:'캐릭터의 공격이나 주변 환경으로 인하여 적이나 플레이어에게 특정한 원소가 담겨져 있는 것',
+  goal:'플레이어의 공격을 통해 적에게 부착할 원소의 시간을 지정해 준다.',
+  proc:['캐릭터의 원소 공격 · 원소 스킬 · 원소 폭발을 통한 공격을 감지 / 주변 환경 오브젝트를 통해 닿은 원소를 감지',
+        '해당하는 원소의 강도를 몬스터에게 전달하여 내부 부착 쿨타임이 증가',
+        'Aura의 내부 부착 쿨타임이 &lt; 0 이라면 Trigger에 내부 부착 쿨타임 증가'],
+  vars:[['플레이어','기본 공격 강도','Base_Atk_Pwr','Int'],['플레이어','원소 스킬 강도','E_Skill_Pwr','Int'],
+        ['플레이어','원소 폭발 강도','E_Burst_Pwr','Int'],['몬스터','Aura 내부 부착 쿨타임','Aura_Internal_Col','Float'],
+        ['몬스터','Trigger 내부 부착 쿨타임','Trig_Internal_Col','Float']],
+  pkt:['Player_E_Atk_pack','Elemental_img[ ]','Aura_Internal_Col','Trig_Internal_Col'],
+  note:'부착 = 적이나 오브젝트에 특정 원소가 붙는 것 · 중첩 = 같은 원소가 반복 부착될 경우 기존 원소의 지속 시간이 늘어나는 것'},
+ {t:'원소 반응 (Reaction Check)',
+  def:'적이나 플레이어에게 서로 다른 2개 이상의 특정한 원소가 부착되어 특정 시너지를 내는 것',
+  goal:'부착된 원소를 확인하고 특정 시너지가 발생하는 두 원소의 반응을 가져온다.',
+  proc:['몬스터의 Aura와 Trigger의 쿨타임이 0이 아니라면 원소를 확인',
+        '몬스터의 Aura와 Trigger의 원소를 확인하고 시스템에게 해당하는 원소 반응을 확인',
+        '원소 반응이 가능하다면 해당하는 원소 반응을 일으킴'],
+  vars:[['시스템','원소 반응 확인','Enemy_React_Chk','String'],['몬스터','Aura 원소 확인','Mon_Aura_Chk','String'],
+        ['몬스터','Trigger 원소 확인','Mon_Trig_Chk','String'],['몬스터','Aura 내부 부착 쿨타임','Aura_Internal_Col','Float'],
+        ['몬스터','Trigger 내부 부착 쿨타임','Trig_Internal_Col','Float']],
+  pkt:['Enemy_React_Chk','Mon_Aura_Chk','Mon_Trig_Chk'],
+  note:'몬스터에 원소가 두 개 이상 있을 시 해당하는 원소 반응을 보여주며, Trigger의 원소 색을 가져와 메시지를 띄운다.'},
+ {t:'데미지 계산 (Damage Calculation)',
+  def:'원소 반응 시 시스템에서 데미지 계산을 처리하는 것',
+  goal:'시스템에서 플레이어와 적의 정보를 가져와 최종적으로 필요한 데미지 계산을 한다.',
+  proc:['몬스터의 정보와 캐릭터의 정보를 시스템에게 전달',
+        '시스템에서 해당 정보들을 통해 원소의 반응 계산과 내성 보정 계산을 통해 최종 데미지 산출',
+        '최종 데미지를 몬스터에게 전달'],
+  vars:[['시스템','원소 반응 계산식','React_Calc','Float'],['시스템','내성 보정식','Res_Calc','Float'],
+        ['몬스터','몬스터 레벨','Mon_Lv','Int'],['몬스터','몬스터 원소 내성','MonEleRes','Float'],
+        ['플레이어','캐릭터 레벨','Char_Lv','Int'],['플레이어','원소 마스터리','Ele_Mast','Int']],
+  pkt:['Player_Info','React_Calc','Res_Calc','Floating_dmg_text'],
+  note:'서버에서는 플레이어와 몬스터의 정보를 가져와 서버가 가지고 있는 데미지 계산식을 통해 최종 데미지를 계산한다.'},
+ {t:'최종 데미지 (Apply & Feedback)',
+  def:'시스템에서 처리된 최종 데미지를 처리하는 것',
+  goal:'시스템에서 최종 처리된 데미지를 가져와 플레이어에게 시각적으로 표현한다.',
+  proc:['시스템에서 최종 받은 데미지를 몬스터의 체력에서 제거',
+        '해당하는 값을 시각적으로 플레이어에게 표시',
+        '몬스터의 원소를 확인하여 추가적인 원소 반응 확인'],
+  vars:[['몬스터','몬스터 체력','Mon_Hp','Float'],['몬스터','Aura 원소 확인','Mon_Aura_Chk','String'],
+        ['몬스터','Trigger 원소 확인','Mon_Trig_Chk','String'],['시스템','원소 반응 확인','Enemy_React_Chk','String']],
+  pkt:['Mon_Hp','Floating_dmg_text','Enemy_React_Chk'],
+  note:'서버에서 최종 계산한 데미지 값을 몬스터 주변에 Trigger에 해당하는 색으로 띄워 준다.'},
+ {t:'반응 없음 → 3중 반응 (Branch)',
+  def:'서로 다른 2개의 특정한 원소가 부착되었지만 특정 시너지가 없는 것',
+  goal:'원소 반응이 일어나지 않은 2개의 원소를 확인하며, 추가 원소가 개입 시 3중 반응으로 보낸다.',
+  proc:['몬스터의 Aura와 Trigger의 쿨타임이 0이 아니라면 원소를 확인',
+        '해당하는 원소 반응이 없는 것을 확인',
+        '반응이 없지만 Aura와 Trigger의 내부 부착 쿨타임을 시간에 따라 감소',
+        '추가 원소 공격 시 Aura + 다른 원소 / Trigger + 다른 원소로 3중 반응 처리'],
+  vars:[['시스템','원소 반응 확인','Enemy_React_Chk','String'],['몬스터','Aura 원소 확인','Mon_Aura_Chk','String'],
+        ['몬스터','Trigger 원소 확인','Mon_Trig_Chk','String']],
+  pkt:['Player_E_Atk_pack','Enemy_React_Chk'],
+  note:'이 분기가 있기 때문에 “반응하지 않는 두 원소를 먼저 깔고 제3원소로 터뜨리는” 플레이가 성립합니다.'},
+ {t:'원소 제거 (Decay & Re-check)',
+  def:'특정 원소 반응이 이루어지거나 시간이 지나감에 따라 부착된 원소가 사라지는 것',
+  goal:'원소 반응을 통해 해당 원소의 값을 제거하고, 적에게 부착되어 있는 원소를 확인하여 재반응을 확인한다.',
+  proc:['원소 반응을 통한 계수 감소와 시간에 따라 감소된 값만큼 Aura와 Trigger 부착 쿨타임을 감소',
+        '몬스터의 Aura와 Trigger의 원소를 확인하여 추가적인 반응 확인'],
+  vars:[['몬스터','Aura 내부 부착 쿨타임','Aura_Internal_Col','Float'],['몬스터','Trigger 내부 부착 쿨타임','Trig_Internal_Col','Float'],
+        ['시스템','원소 반응 확인','Enemy_React_Chk','String'],['시스템','원소 반응 계산식','React_Calc','Float']],
+  pkt:['React_Calc','Enemy_React_Chk'],
+  note:'제거 = 원소 반응이나 시간이 지나면 원소가 사라지거나 줄어드는 것'}
+];
+function renderPipe(i){
+  const d=PIPE[i], b=$('#pipeBody'); if(!b) return;
+  b.innerHTML =
+   '<h4 style="font-size:19px;margin-bottom:22px">'+d.t+'</h4>'+
+   '<div class="pdetail">'+
+     '<div><dl class="deflist" style="--acc:var(--gi)">'+
+       '<dt>1. 정의</dt><dd>'+d.def+'</dd>'+
+       '<dt>2. 목표</dt><dd>'+d.goal+'</dd>'+
+       '<dt>3. 프로세스</dt><dd><ol class="flowlist" style="--acc:var(--gi)">'+
+         d.proc.map(p=>'<li>'+p+'</li>').join('')+'</ol></dd>'+
+     '</dl>'+
+     '<div class="notice" style="margin-top:4px">'+d.note+'</div></div>'+
+     '<div><p style="font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--gi);margin-bottom:14px">4. 필요 변수</p>'+
+       '<table class="vartbl"><thead><tr><th>구분 · 변수</th><th>변수명</th><th>TYPE</th></tr></thead><tbody>'+
+       d.vars.map(v=>'<tr><td><span style="color:var(--txt3);font-size:10.5px;font-family:var(--mono)">'+v[0]+'</span><br>'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td></tr>').join('')+
+       '</tbody></table>'+
+       '<p style="font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--c3);margin:22px 0 12px">5. 패킷 데이터</p>'+
+       '<div class="pkt">'+d.pkt.map(p=>'<span>'+p+'</span>').join('')+'</div>'+
+     '</div>'+
+   '</div>';
+}
+bindTabs('#pipeBtns','pp',null,renderPipe); renderPipe(0);
+
+/* formula cycling highlight */
+(function(){
+  const f=$('#formula'); if(!f||RM) return;
+  const terms=$$('.fterm',f); let i=0,timer=null;
+  function tick(){ terms.forEach((t,k)=>t.classList.toggle('hot',k===i)); i=(i+1)%terms.length; }
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !timer){ tick(); timer=setInterval(tick,900); }
+    else if(!e.isIntersecting && timer){ clearInterval(timer); timer=null; terms.forEach(t=>t.classList.remove('hot')); }
+  }),{threshold:.35}).observe(f);
+})();
+
+/* EXP chart */
+(function(){
+  const svg=$('#expChart'); if(!svg) return;
+  const labels=['1~20','20~40','40~50','50~60','60~70','70~80','80~90'];
+  const ch=[120175,578325,579100,854125,1195925,1611875,3423125];
+  const w5=[121550,622800,628150,927675,1299125,1750375,3714775];
+  const w4=[81000,415125,418725,618400,866050,1166875,2476475];
+  const MAX=4000000, X0=64, X1=606, Y0=24, Y1=232;
+  const px=i=>X0+(X1-X0)*i/(labels.length-1);
+  const py=v=>Y1-(Y1-Y0)*v/MAX;
+  let s='';
+  for(let g=0;g<=4;g++){ const y=Y1-(Y1-Y0)*g/4;
+    s+='<line class="grid-l" x1="'+X0+'" y1="'+y+'" x2="'+X1+'" y2="'+y+'"/>'+
+       '<text class="axis-t" x="'+(X0-9)+'" y="'+(y+3.5)+'" text-anchor="end">'+(g*1)+'M</text>'; }
+  const line=(arr,c,id)=>{ const d=arr.map((v,i)=>(i?'L':'M')+px(i)+' '+py(v)).join(' ');
+    return '<path id="'+id+'" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'+
+      arr.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3.4" fill="'+c+'"/>').join(''); };
+  s+=line(w4,'#8b7cff','ex3')+line(w5,'#f3c65e','ex2')+line(ch,'#7dd3fc','ex1');
+  s+=labels.map((l,i)=>'<text class="axis-t" x="'+px(i)+'" y="'+(Y1+20)+'" text-anchor="middle">'+l+'</text>').join('');
+  s+='<text class="axis-t" x="'+px(6)+'" y="'+(py(3423125)-12)+'" text-anchor="end" fill="#7dd3fc" font-weight="700">3,423,125 · 41%</text>';
+  svg.innerHTML=s;
+  onView(svg,()=>{ ['ex1','ex2','ex3'].forEach((id,k)=>{ const p=$('#'+id); if(!p) return;
+    const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=RM?0:L;
+    if(!RM){ p.getBoundingClientRect(); p.style.transition='stroke-dashoffset 1.5s '+(k*.15)+'s cubic-bezier(.22,.68,.31,1)';
+      p.style.strokeDashoffset=0; } }); },.25);
+})();
+
+/* ═══════════════ 8. CASE 03 ═══════════════ */
+/* 8-1 parry minigame */
+(function(){
+  const track=$('#pgTrack'); if(!track) return;
+  const head=$('#pgHead'), zPrep=$('#zPrep'), zWin=$('#zWin'), msg=$('#pgMsg'),
+        bParry=$('#btnParry'), bDodge=$('#btnDodge');
+  const st={stag:100,conc:0,hp:100,ok:0,try:0};
+  let pos=0, dir=1, prepA=42, winA=62, winB=74, locked=false, running=false, last=0;
+  const CYCLE=1750;
+
+  function layout(){
+    zPrep.style.left=prepA+'%'; zPrep.style.width=(winA-prepA)+'%';
+    zWin.style.left=winA+'%';   zWin.style.width=(winB-winA)+'%';
+  }
+  function newPattern(){
+    prepA=34+Math.random()*20;         /* 34~54 */
+    winA=prepA+10+Math.random()*8;     /* prep 10~18 */
+    winB=winA+8+Math.random()*5;       /* window 8~13% ≈ 0.14~0.23s */
+    layout();
+  }
+  function ui(){
+    $('#stStag').textContent=Math.round(st.stag); $('#barStag').style.width=st.stag+'%';
+    $('#stConc').textContent=Math.round(st.conc); $('#barConc').style.width=st.conc+'%';
+    $('#stHp').textContent=Math.round(st.hp);     $('#barHp').style.width=st.hp+'%';
+    $('#stOk').textContent=st.ok; $('#stTry').textContent=st.try;
+  }
+  function say(t,cls){ msg.className='pg__msg'+(cls?' '+cls:''); msg.innerHTML=t; }
+
+  function loop(t){
+    if(!last) last=t;
+    const dt=t-last; last=t;
+    if(!locked){ pos+=dir*(dt/CYCLE)*100;
+      if(pos>=100){ pos=100; dir=-1; newPattern(); }
+      if(pos<=0){ pos=0; dir=1; newPattern(); } }
+    head.style.left=pos+'%';
+    if(running) requestAnimationFrame(loop);
+  }
+  function parry(){
+    if(locked) return; st.try++;
+    const hit = pos>=winA && pos<=winB;
+    locked=true;
+    if(hit){
+      st.ok++; st.stag=Math.max(0,st.stag-34); st.conc=Math.min(100,st.conc+28);
+      if(st.stag<=0){ say('<b style="color:#fed7aa">GROGGY!</b> 공진 수치가 모두 감소해 적이 행동 불능 상태가 되었습니다. 대형 몬스터는 오직 이 상태에서만 경직됩니다.','ok'); }
+      else say('<b>패링 성공</b> — 적의 스킬 사용이 취소되고 공진 수치가 크게 감소했습니다. 협주 게이지와 공명 에너지를 획득합니다.','ok');
+    } else {
+      st.hp=Math.max(0,st.hp-16);
+      say('<b>패링 실패</b> — 타이밍을 맞추지 못해 일반 피격보다 강력한 <b>크리티컬 피격</b>과 넉백을 받았습니다.','ng');
+      if(!RM) track.classList.add('shake'), setTimeout(()=>track.classList.remove('shake'),340);
+    }
+    ui();
+    setTimeout(()=>{ locked=false; newPattern();
+      if(st.stag<=0){ st.stag=100; st.hp=Math.min(100,st.hp+20); ui(); }
+      if(st.hp<=0){ st.hp=100; st.stag=100; st.conc=0; ui();
+        say('전투 불능. 상태를 초기화했습니다. 회피로 안전하게 넘기는 선택지도 있습니다.','ng'); }
+    },820);
+  }
+  function dodge(){
+    if(locked) return; locked=true;
+    st.conc=Math.min(100,st.conc+10);
+    say('<b>회피 성공</b> — 무적 판정으로 피해를 완전히 무시했고 타임 스케일이 0.5배로 감소합니다. 다만 <b>공진 수치는 전혀 감소하지 않습니다.</b>','dg');
+    ui();
+    setTimeout(()=>{ locked=false; newPattern(); },700);
+  }
+  bParry.addEventListener('click',parry); bDodge.addEventListener('click',dodge);
+  track.addEventListener('click',parry);
+  addEventListener('keydown',e=>{
+    const r=track.getBoundingClientRect();
+    if(r.top>innerHeight||r.bottom<0) return;
+    if(e.code==='Space'){ e.preventDefault(); parry(); }
+    if(e.code==='ShiftLeft'||e.code==='ShiftRight'){ e.preventDefault(); dodge(); }
+  });
+  layout(); ui();
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting && !running){ running=true; last=0; requestAnimationFrame(loop); }
+    else if(!e.isIntersecting) running=false;
+  }),{threshold:.15}).observe(track);
+})();
+
+/* 8-2 targeting cases */
+(function(){
+  const svg=$('#tgSvg'); if(!svg) return;
+  const e1=$('#en1'), e2=$('#en2'), e3=$('#en3'), cap=$('#tgCap');
+  const lb=[$('#lb0'),$('#lb1'),$('#lb2')];
+  function setList(order){ lb.forEach((el,i)=>{ el.textContent=order[i]; el.classList.toggle('top',i===0); }); }
+  function reset(){ e1.style.transform='none'; e2.style.transform='none'; e3.style.transform='none'; }
+  const cases=[
+    ()=>{ reset(); setList([1,2,3]);
+      cap.innerHTML='<b style="color:var(--txt2)">Case 01.</b> 우선 범위 내 1번 적이 범위 밖으로 이동 → 인식 범위 내 가장 가까운 2번으로 자동 방향 전환. LIST 순서가 <b style="color:var(--ww)">2 · 3 · 1</b>로 재정렬됩니다.';
+      setTimeout(()=>{ e1.style.transform='translate(120px,-96px)'; setList([2,3,1]); },420); },
+    ()=>{ reset(); setList([1,2,3]);
+      cap.innerHTML='<b style="color:var(--txt2)">Case 02.</b> 1번 몬스터를 공격하던 중 3번 몬스터가 플레이어 앞을 지나감 → 3번 방향으로 회전하며 우선순위가 바뀝니다. LIST 순서는 <b style="color:var(--ww)">3 · 1 · 2</b>.';
+      setTimeout(()=>{ e3.style.transform='translate(146px,-96px)'; setList([3,1,2]); },420); }
+  ];
+  $$('[data-tg]').forEach((b,i)=>b.addEventListener('click',()=>{
+    $$('[data-tg]').forEach(x=>x.classList.remove('act')); b.classList.add('act'); cases[i]();
+  }));
+  onView(svg,()=>cases[0](),.3);
+})();
+
+/* 8-3 gantt */
+onView($('#gantt'),()=>{ $$('#gantt .gseg').forEach((s,i)=>setTimeout(()=>{
+  s.style.left=s.dataset.l+'%'; s.style.width=s.dataset.w+'%'; },i*140)); },.3);
+
+/* 8-4 WuWa process tabs */
+const WW=[
+ {t:'대시 (Dash)',def:'범위 내 공격의 감지가 없을 경우 누르는 방향으로 빠르게 이동',
+  goal:'캐릭터의 빠른 이동 및 공중 대시에 대한 규칙 정의',
+  proc:['플레이어가 대시 키를 입력','서버에서 키 입력을 확인하고 클라이언트에서 스태미나를 체크한다','스태미나가 남아 있다면 대시 동작을 실행한다'],
+  vars:[['플레이어','플레이어 회피 범위','playerDodgeRange','String'],['플레이어','플레이어 스태미나','playerStamina','Float'],
+        ['시스템','플레이어 키 확인','playerInput','Bool']]},
+ {t:'회피 (Dodge)',def:'범위 내 공격이 감지될 때 회피 버튼을 누르면 적의 공격을 회피',
+  goal:'회피 범위 내 공격을 감지하고 대응하는 키를 입력 시 피해 면역을 획득하며, 회피 모션과 함께 시간이 느려지게 하는 것',
+  proc:['범위 내 공격이 감지될 때 회피 범위가 활성화된다','플레이어가 대시 키를 입력하면 서버에서 키를 확인한다',
+        '클라이언트에서 남은 스태미나를 보내고 서버에서 회피가 가능한지 확인','회피 성공 시 서버에서 타임 스케일 값을 낮추어 슬로우 모션 효과를 준다'],
+  vars:[['플레이어','플레이어 회피 범위','playerDodgeRange','String'],['플레이어','플레이어 스태미나','playerStamina','Float'],
+        ['플레이어','협주 게이지','concertoGauge','Float'],['적','적 공격 범위','enemyAttackRange','String'],
+        ['시스템','플레이어 에너지 리턴','playerReturnGauge','Float']]},
+ {t:'패링 (Parry)',def:'적의 특정 스킬 사용 중 지정된 타이밍에 플레이어가 공격을 시도하면 발동된 스킬을 무효화시킬 수 있다',
+  goal:'특정 타이밍에 맞춰 공격 시 적의 공진 수치를 크게 감소시키고 협주 게이지와 공명 에너지를 획득하게 된다',
+  proc:['적이 특정 패턴을 실행하고 짧은 타이밍에 패링 범위를 생성','패링 범위가 활성화된 상태에서 플레이어의 공격을 감지',
+        '플레이어 공격 범위와 패링 범위가 겹치게 된다면 패링 성공','서버에서는 적의 공진 수치 감소와 플레이어에게 게이지 증가의 혜택 부여'],
+  vars:[['플레이어','플레이어 공격 범위','playerAttackRange','String'],['플레이어','공명 에너지','resonanceGauge','Float'],
+        ['플레이어','협주 게이지','concertoGauge','Float'],['적','적 공진 수치','enemyStagger','Float'],
+        ['적','적 패링 범위','enemyParryRange','String'],['시스템','플레이어 키 확인','playerInput','Bool']]},
+ {t:'피격 (Hit)',def:'플레이어의 피격 범위 내 적 공격 범위가 들어갔을 때 적 공격의 피해를 받는다',
+  goal:'피격 범위 내 적의 공격을 입을 시 적의 강도에 따른 애니메이션을 재생한다',
+  proc:['적이 공격을 통해 공격 범위가 생성','해당 범위가 플레이어 피격 범위와 겹치게 되면 피격 판정',
+        '적의 타격 강도를 플레이어에게 전달','강도에 따른 애니메이션을 재생 (경미한 피격 / 강한 피격 / 크리티컬 피격)'],
+  vars:[['플레이어','플레이어 피격 범위','playerHitbox','String'],['적','적 공격 범위','enemyAttackRange','String'],
+        ['적','적 타격 강도','enemyHitStrength','Int']]},
+ {t:'공격 (Attack)',def:'플레이어의 입력에 따른 공격 동작을 통해 상대에게 피해를 줄 수 있다',
+  goal:'플레이어의 키를 확인 후 해당 공격이나 스킬의 애니메이션과 공격 범위를 생성한다',
+  proc:['플레이어의 키 입력을 받고 애니메이션 실행 및 추가 입력 감지','추가 입력 시 연계 공격 애니메이션 실행, 없을 시 대기 모션 실행',
+        '키 입력이 일정 시간 이상 초과하면 강공격 모션 실행','연계 공격의 애니메이션이 더 이상 없으면 대기 모션으로 돌아감'],
+  vars:[['플레이어','플레이어 공격 범위','playerAttackRange','String'],['플레이어','공명 에너지','resonanceGauge','Float'],
+        ['적','적 피격 범위','enemyHitbox','String'],['적','적 공진 수치','enemyStagger','Float']]},
+ {t:'쿨타임 공격 (Skill)',def:'기본 공격보다 강력한 데미지를 줄 수 있는 스킬',
+  goal:'캐릭터마다 특정 스킬을 사용할 수 있고, 1번으로 장착된 에코(장비)를 스킬로 사용할 수 있다',
+  proc:['플레이어가 특정 키를 통해 스킬을 사용 시 쿨타임을 확인','쿨타임이 0보다 작거나 같으면 스킬을 사용하고 쿨타임을 적용',
+        '해당하는 공격 범위를 형성하고 피해를 입힐 시 공명 에너지 증가','버프를 가지고 있는 스킬이 있다면 버프를 플레이어에게 제공'],
+  vars:[['플레이어','플레이어 공격 범위','playerAttackRange','String'],['플레이어','공명 에너지','resonanceGauge','Float'],
+        ['적','적 공진 수치','enemyStagger','Float'],['시스템','플레이어 에너지 리턴','playerReturnGauge','Float']]},
+ {t:'게이지 공격 (Resonance Liberation)',def:'공격을 통해 게이지를 회복하고 게이지가 가득 찰 시 특정 스킬을 사용할 수 있다',
+  goal:'공격을 통해 공명 에너지를 추가하고, 해당 공격을 통해 스킬의 사용 가능 상태로 변경한다',
+  proc:['특정 키를 통해 스킬을 사용 시 쿨타임과 게이지를 확인','게이지 양이 충족하고 쿨타임이 0 이하이면 스킬을 사용, 게이지 감소·쿨타임 증가',
+        '해당하는 공격 범위를 형성하고 피해를 입힐 시 협주 에너지 증가','버프를 가지고 있는 스킬이 있다면 버프를 플레이어에게 제공'],
+  vars:[['플레이어','공명 에너지','resonanceGauge','Float'],['플레이어','플레이어 공격 범위','playerAttackRange','String'],
+        ['적','적 피격 범위','enemyHitbox','String'],['시스템','플레이어 에너지 리턴','playerReturnGauge','Float']]},
+ {t:'협주 게이지 (Concerto)',def:'전투 중 특정 행동(공격·회피·패링 등)을 통해 충전시킬 수 있는 게이지. 가득 차면 반주와 변주 스킬을 발동할 수 있다',
+  goal:'게이지가 가득 차면 캐릭터 아이콘에 강조 이펙트를 띄운다',
+  proc:['플레이어가 특정 행동을 할 시 서버에서 플레이어에게 협주 게이지 증가','게이지가 가득 찰 때 서버에게 정보를 보냄',
+        '플레이어의 화면에 캐릭터 아이콘에 강조 표시'],
+  vars:[['플레이어','협주 게이지','concertoGauge','Float'],['시스템','플레이어 에너지 리턴','playerReturnGauge','Float']]},
+ {t:'변주 · 반주 (Intro / Outro)',def:'협주 게이지가 가득 찰 시 캐릭터 교체 시 퇴장하는 캐릭터는 반주, 입장하는 캐릭터는 변주를 발동시킨다',
+  goal:'퇴장하는 온필드 캐릭터는 반주로 버프를 남기고, 다음 온필드 캐릭터는 변주로 피해와 버프를 발생시킨다',
+  proc:['플레이어가 협주 게이지가 가득 찬 상태에서 키 입력','변주·반주를 실행하며 가장 가까운 적에게 이동',
+        '공격을 실행하면서 캐릭터의 공격 범위를 생성','적의 공진 수치를 감소시키며 반주 캐릭터의 협주 에너지를 감소시킨다'],
+  vars:[['플레이어','협주 게이지','concertoGauge','Float'],['플레이어','플레이어 공격 범위','playerAttackRange','String'],
+        ['적','적 공진 수치','enemyStagger','Float'],['시스템','플레이어 키 확인','playerInput','Bool']]}
+];
+function renderWW(i){
+  const d=WW[i], b=$('#wwBody'); if(!b) return;
+  b.innerHTML =
+   '<h4 style="font-size:19px;margin-bottom:22px">'+d.t+'</h4>'+
+   '<div class="pdetail">'+
+     '<div><dl class="deflist" style="--acc:var(--ww)">'+
+       '<dt>1. 정의</dt><dd>'+d.def+'</dd>'+
+       '<dt>2. 목표</dt><dd>'+d.goal+'</dd>'+
+       '<dt>3. 프로세스</dt><dd><ol class="flowlist" style="--acc:var(--ww)">'+
+         d.proc.map(p=>'<li>'+p+'</li>').join('')+'</ol></dd></dl></div>'+
+     '<div><p style="font:700 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--ww);margin-bottom:14px">4. 시스템 데이터</p>'+
+       '<table class="vartbl"><thead><tr><th>구분 · 변수</th><th>변수명</th><th>TYPE</th></tr></thead><tbody>'+
+       d.vars.map(v=>'<tr><td><span style="color:var(--txt3);font-size:10.5px;font-family:var(--mono)">'+v[0]+'</span><br>'+v[1]+'</td><td style="color:var(--ww)">'+v[2]+'</td><td>'+v[3]+'</td></tr>').join('')+
+       '</tbody></table></div>'+
+   '</div>';
+}
+bindTabs('#wwTabs','ww',null,renderWW); renderWW(0);
+
+})();
+</script>
+</body>
+</html>
